@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulas de Crochê — prévia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora, clara, letra grande (público 45+)
+   IDEA: caderno de receitas de crochê com trilha de pontos
+   PICTURE: o próprio player da aula, grande
+   COLOUR: vinho de linha + rosa claro + mostarda de destaque
+   LAYOUT: trilha à esquerda, aula à direita; no celular a trilha vira gaveta */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf4f5,#1d1215);--card:light-dark(#ffffff,#2a1a1f);--ink:light-dark(#2b1419,#f7e9ec);
+--soft:light-dark(#7a5560,#c9a7b0);--line:light-dark(#efd9de,#3d2830);--wine:light-dark(#8e2a4b,#e07a9b);
+--wine-bg:light-dark(#8e2a4b,#5a1a30);--gold:#e0a81e;--ok:light-dark(#2e7d4f,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--wine-bg);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{font-size:24px;margin:0;font-weight:800;flex:1 1 220px}
+.top .prog{flex:1 1 260px;display:flex;align-items:center;gap:12px;font-size:16px}
+.bar{flex:1;height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
+.menu{display:none;background:#fff2;border:0;color:#fff;border-radius:10px;padding:10px 14px;min-height:44px}
+.note{font-size:14px;color:var(--soft);padding:8px max(4vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+</style>
+<header class="top">
+  <button class="menu" id="menuBtn" aria-controls="trilha">☰ Aulas</button>
+  <h1>Aulas de Crochê</h1>
+  <div class="prog"><span id="progTxt">0 de 0 aulas</span><div class="bar"><i id="progBar" style="width:0"></i></div></div>
+</header>
+<div class="note" id="note">Prévia: progresso, preferências e etiquetas ficam salvos só neste navegador. Vídeos do YouTube com crédito de cada canal.</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;max-width:1300px;margin:0 auto;padding:24px max(3vw,16px) 60px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.lvl{margin:6px 0 10px}
+.lvl h2{font-size:16px;margin:10px 12px 6px;color:var(--wine);display:flex;justify-content:space-between;gap:8px}
+.lvl h2 small{color:var(--soft);font-weight:600}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;color:var(--ink);min-height:48px;font-size:16px}
+.item:hover{background:var(--bg)}
+.item.on{background:var(--wine-bg);color:#fff}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800}
+.item.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.item.on .dot{border-color:#fff8}
+.item .proj{font-size:12px;background:var(--gold);color:#2b1419;border-radius:99px;padding:1px 8px;margin-left:auto;font-weight:800}
+@media(max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .menu{display:inline-block}
+  .side{position:fixed;inset:0 auto 0 0;width:min(360px,90vw);max-height:none;border-radius:0 18px 18px 0;z-index:20;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px #0005}
+  .side.open{transform:none}
+}
+</style>
+<div class="wrap">
+<nav class="side" id="trilha" aria-label="Trilha de aulas"></nav>
+
+<style>
+.lesson{display:flex;flex-direction:column;gap:18px}
+.crumb{color:var(--soft);font-size:15px}
+.lesson h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:16px}
+.meta a{color:var(--wine);font-weight:700;background:none;border:0;padding:0;text-decoration:underline}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 16px;min-height:48px;text-align:left;font-size:16px}
+.opt b{display:block}
+.opt span{color:var(--soft);font-size:14px}
+.opt.on{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px #8e2a4b33}
+.player img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.player .play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:var(--wine-bg);color:#fff;font-size:40px;box-shadow:0 6px 24px #0007}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credit{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--soft)}
+.credit a{color:var(--wine);font-weight:700}
+.done-btn{align-self:flex-start;border:0;border-radius:14px;padding:14px 26px;font-size:19px;font-weight:800;background:var(--ok);color:#fff;min-height:52px}
+.done-btn.is{background:var(--card);color:var(--ok);border:2px solid var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{margin:0 0 4px;font-size:19px}
+.card p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.tag.on{background:var(--wine-bg);border-color:var(--wine-bg);color:#fff}
+.tag.neg.on{background:#6b6b6b;border-color:#6b6b6b}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 18px;min-height:48px;font-size:16px;max-width:48%}
+.nav button[disabled]{opacity:.35;cursor:default}
+.mats{margin:0;padding-left:20px;color:var(--ink);font-size:16px}
+</style>
+<main class="lesson" id="aula" aria-live="polite"></main>
+</div>
+
+<script>
+{
+// ===== DADOS (vídeos reais do YouTube, curadoria de 05/12/2026) =====
+const N = [
+ {nome:"Nível 1 · Primeiros passos", aulas:[
+  {t:"O que comprar para começar", mat:"Nada ainda — só assistir", v:[["pmppRw7TeZs","NaMaria Ferreira","5:57"],["n3QE_I1Dm9M","Ateliê Jéssica Brandão","13:56"]]},
+  {t:"Como segurar a agulha e a linha", mat:"Agulha 4 mm, linha de algodão grossa", v:[["61eSSt2mpE4","Aprendendo Crochê","2:04"],["vu2NWGcYMY8","Feitos por Ste","4:19"]]},
+  {t:"Correntinha", mat:"Agulha e linha", v:[["TRLyB8K31xQ","Feitos por Ste","9:26"],["irT88tuZdkc","Crochetando com a Mi","7:07"]]},
+  {t:"Ponto baixíssimo", mat:"Agulha e linha", v:[["8vtrxf6uX4E","Aprendendo Crochê","6:19"],["OxiEZmDIZZA","JNY Crochê","7:22"]]},
+  {t:"Ponto baixo", mat:"Agulha e linha", v:[["J5vof2o91yM","JNY Crochê","22:39"],["6C3M9YU-xBM","Nica Pascuet - Filat Crochet","17:41"],["ye1IF9QjJxU","Crochetizando com Amor","9:53","Para canhotas"]]},
+  {t:"Meio ponto alto", mat:"Agulha e linha", v:[["HZJZ5KX8u08","Feitos por Ste","6:05"],["uKeqc4Xp48g","Nathália do Vale Crochê","3:00"]]},
+  {t:"Ponto alto", mat:"Agulha e linha", v:[["dKObA3-W1U0","Wagner Reis","7:38"],["voNB2MvNxLU","JNY Crochê","9:58"]]},
+  {t:"Como arrematar e esconder as pontas", mat:"Agulha de tapeçaria, tesoura", v:[["N1pmRrAnONE","Aprendiz de Crocheteiras - Bruna Szpisjak","4:35"],["nq4IcTrO2XE","Aprenda com Dani Baroni","8:04"]]},
+  {t:"Sua primeira peça: porta-copos", proj:1, mat:"Barbante ou linha grossa, agulha 3,5–4 mm", v:[["6M41X8rpW_s","Mary Souza Mini crochês","9:30"],["o9FRcVQKFFE","Ateliê Isabela Fernanda","16:28"]]},
+ ]},
+ {nome:"Nível 2 · Ganhando prática", aulas:[
+  {t:"Anel mágico", mat:"Agulha e linha", v:[["hhbTgd-mbCU","Aprendiz de Crocheteiras - Bruna Szpisjak","0:49"],["qapyynJlNCM","Feitos por Ste","5:20"]]},
+  {t:"Crochê em círculo", mat:"Agulha, linha, marcador de ponto", v:[["CeIre6s1MRE","Crochê com Liora","11:13"],["vrAeM6vYl4g","Aprendendo Crochê","17:17"]]},
+  {t:"Quadrado simples", mat:"Agulha e linha", v:[["7bpeaouqKcE","JNY Crochê","11:59"],["rbJTuhTg7o4","Nathália do Vale Crochê","15:47"]]},
+  {t:"Aumentar e diminuir pontos", mat:"Agulha e linha", v:[["uXYlpNHtE9o","Violeta Crochê","2:08"],["aytycL8GTnk","JNY Crochê","11:46"]]},
+  {t:"Trocar de cor", mat:"Linhas de 2 cores", v:[["S5-We2GoxGE","Vana Crochet","3:50"],["BmkFVeBP494","Gisele Barrados e Bordados","5:43"]]},
+  {t:"Ler receita (as abreviações)", mat:"Papel e caneta", v:[["7xR_dpiEyh4","Linhas Corrente","2:56"],["x4YgeoR_ASg","Desvendando o Crochê","4:31"]]},
+  {t:"Ler gráfico", mat:"Um gráfico impresso", v:[["aZQvukD38mQ","Nica Pascuet - Filat Crochet","7:00"],["PaacBm6Pb0E","Abelhas Crocheteiras","21:36"]]},
+  {t:"Peça do nível: sousplat", proj:1, mat:"Barbante nº 6 ou 8, agulha 3,5 mm", v:[["qD9vwNfu7sw","Wagner Reis","25:28"],["ZTsTtV1B2r8","Vireicrocheteira - Vivian","25:14"]]},
+ ]},
+ {nome:"Nível 3 · Peças que vendem", aulas:[
+  {t:"Jogo de banheiro", proj:1, mat:"Barbante, agulha 3,5–4 mm", v:[["e59hV-jAGIk","Crochê da Alessandra","17:48"],["CzNiOlvI3W8","JNY Crochê","32:02"]]},
+  {t:"Bolsa", proj:1, mat:"Fio de malha ou barbante, agulha 5–7 mm", v:[["rOWhqQD01-Q","Andressa Rangel","4:36"],["r3keI56gL6o","Suellen Pontes","33:21"]]},
+  {t:"Chapéu bucket", proj:1, mat:"Fio de algodão, agulha 4–5 mm", v:[["j27xEJrOF6Y","Andressa Rangel","6:21"],["Zv4iS3IZci4","Ateliê Cris Souza","14:31"]]},
+  {t:"Amigurumi: primeira peça", proj:1, mat:"Linha de amigurumi, agulha 2–2,5 mm, enchimento", v:[["Pafdk-4VqTM","Joaninha Amigurumi","12:35"],["M2uK5kMf4Po","Isa Monteiro Amigurumi","17:35"]]},
+ ]},
+ {nome:"Nível 4 · Transformar em renda", aulas:[
+  {t:"Fotografar as peças com o celular", mat:"Celular, luz da janela", v:[["DeZ3LbR8zl4","Priscila Quaquio","7:22"],["JYqd7-SeoHg","Camila Campos Crochê","14:55"]]},
+  {t:"Quanto cobrar", mat:"Papel e caneta (ou calculadora)", v:[["I7CJriiiA3o","Blessing Crochês","10:19"],["CvGbDeNXDs8","Dharles Crochê","20:20"]]},
+  {t:"Vender no Instagram e no WhatsApp", mat:"Celular", v:[["-_UKGIHjwqE","Aninha crochê Redex","14:50"],["PQ79WBPSQVc","Drieli crochê","27:42"]]},
+ ]},
+];
+const TAGS=[["didatica","👩‍🏫 Ótima didática"],["direto","⚡ Direto ao ponto"],["devagar","🐢 Bem devagar"],["ver","🔍 Dá pra ver bem"],["canhota","✋ Boa p/ canhotas"],["dificil","😕 Difícil de acompanhar",1]];
+
+// lista plana
+const A=[]; N.forEach((n,ni)=>n.aulas.forEach(a=>{a.n=ni;a.i=A.length;A.push(a)}));
+const sec=s=>{const p=s.split(':').map(Number);return p.length==3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};
+const fmt=s=>{const m=Math.round(sec(s)/60);return m<1?'menos de 1 min':m+' min'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// rótulo automático: mais curto = "Mais direto", mais longo = "Mais detalhado"
+A.forEach(a=>{const vs=a.v.filter(v=>!v[3]);const ss=vs.map(v=>sec(v[2]));const mn=Math.min(...ss),mx=Math.max(...ss);
+  a.v.forEach(v=>{if(!v[3]) v[3]= sec(v[2])==mn?'Mais direto':sec(v[2])==mx?'Mais detalhado':'Outra explicação'})});
+
+// estado local
+const KEY='aulasCroche.v1';
+let S={feitas:{},escolha:{},votos:{},pref:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let cur=0;
+const side=document.getElementById('trilha'), main=document.getElementById('aula');
+
+function renderSide(){
+  side.innerHTML=N.map((n,ni)=>{const as=A.filter(a=>a.n==ni);const f=as.filter(a=>S.feitas[a.i]).length;
+   return `<div class="lvl"><h2>${esc(n.nome)}<small>${f}/${as.length}</small></h2>${as.map(a=>
+    `<button class="item${a.i==cur?' on':''}${S.feitas[a.i]?' done':''}" data-i="${a.i}"><span class="dot">${S.feitas[a.i]?'✓':a.i+1}</span><span>${esc(a.t)}</span>${a.proj?'<span class="proj">Peça</span>':''}</button>`).join('')}</div>`}).join('');
+  const f=Object.values(S.feitas).filter(Boolean).length;
+  document.getElementById('progTxt').textContent=`${f} de ${A.length} aulas`;
+  document.getElementById('progBar').style.width=(f/A.length*100)+'%';
+}
+
+function escolhaPadrao(a){
+  if(S.escolha[a.i]!=null) return S.escolha[a.i];
+  // preferência: o rótulo que ela mais escolheu
+  const best=Object.entries(S.pref).sort((x,y)=>y[1]-x[1])[0];
+  if(best){const k=a.v.findIndex(v=>v[3]==best[0]); if(k>=0) return k;}
+  return 0;
+}
+
+function renderAula(){
+  const a=A[cur], k=escolhaPadrao(a), v=a.v[k], vid=v[0], n=N[a.n];
+  const prev=A[cur-1], next=A[cur+1];
+  const pre = cur>0 && a.n==A[cur-1].n ? A[cur-1] : null;
+  const vk=vid, meus=S.votos[vk]||{};
+  main.innerHTML=`
+   <div class="crumb">${esc(n.nome)} · Aula ${cur+1} de ${A.length}</div>
+   <h2>${esc(a.t)}</h2>
+   <div class="meta"><span>⏱ ${fmt(v[2])}</span>${pre?`<span>Assista antes: <button class="lnk meta-a" data-go="${pre.i}" style="all:unset;color:var(--wine);font-weight:700;text-decoration:underline;cursor:pointer">${esc(pre.t)}</button></span>`:''}</div>
+   <div class="opts" role="tablist">${a.v.map((o,j)=>`<button class="opt${j==k?' on':''}" role="tab" aria-selected="${j==k}" data-o="${j}"><b>Opção ${j+1}: ${esc(o[3])}</b><span>${fmt(o[2])} · ${esc(o[1])}</span></button>`).join('')}</div>
+   <div class="player" id="player"><img alt="" onerror="this.style.visibility='hidden'" src="https://i.ytimg.com/vi/${esc(vid)}/hqdefault.jpg"><button class="play" id="play" aria-label="Assistir aula">▶</button></div>
+   <div class="credit"><span>Aula de: <a href="https://www.youtube.com/watch?v=${esc(vid)}" target="_blank" rel="noopener">${esc(v[1])}</a></span><a href="https://www.youtube.com/watch?v=${esc(vid)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div>
+   <button class="done-btn${S.feitas[cur]?' is':''}" id="done">${S.feitas[cur]?'✓ Aprendido (desmarcar)':'✓ Já aprendi'}</button>
+   <div class="card"><h3>Como foi essa explicação?</h3><p>Toque em quantas quiser. Ajuda outras alunas a escolher a melhor opção.</p>
+     <div class="tags">${TAGS.map(([id,l,neg])=>`<button class="tag${neg?' neg':''}${meus[id]?' on':''}" aria-pressed="${!!meus[id]}" data-t="${id}">${l}</button>`).join('')}</div></div>
+   <div class="card"><h3>Você vai precisar</h3><ul class="mats"><li>${esc(a.mat)}</li></ul></div>
+   <div class="nav"><button data-go="${prev?prev.i:''}" ${prev?'':'disabled'}>← ${prev?esc(prev.t):'Início'}</button><button data-go="${next?next.i:''}" ${next?'':'disabled'}>${next?esc(next.t):'Fim da trilha'} →</button></div>`;
+}
+
+function go(i,rolar=true){cur=Math.max(0,Math.min(A.length-1,i));try{if(location.hash!=='#aula-'+(cur+1))history.replaceState(null,'','#aula-'+(cur+1))}catch(e){}renderSide();renderAula();side.classList.remove('open');
+  if(rolar) window.scrollTo({top:0});
+  const on=side.querySelector('.item.on'); if(on){const t=on.offsetTop-side.clientHeight/2; side.scrollTop=Math.max(0,t);} }
+
+side.addEventListener('click',e=>{const b=e.target.closest('.item');if(b)go(+b.dataset.i)});
+main.addEventListener('click',e=>{
+  const a=A[cur];
+  const o=e.target.closest('[data-o]');
+  if(o){const j=+o.dataset.o;S.escolha[cur]=j;const l=a.v[j][3];S.pref[l]=(S.pref[l]||0)+1;save();renderAula();return}
+  if(e.target.closest('#play')){const vid=a.v[escolhaPadrao(a)][0];const p=document.getElementById('player');
+    e.preventDefault();
+    p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0" title="Vídeo da aula" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;return}
+  if(e.target.closest('#done')){S.feitas[cur]=!S.feitas[cur];save();renderSide();renderAula();return}
+  const t=e.target.closest('[data-t]');
+  if(t){const vid=a.v[escolhaPadrao(a)][0];S.votos[vid]=S.votos[vid]||{};S.votos[vid][t.dataset.t]=!S.votos[vid][t.dataset.t];save();renderAula();return}
+  const g=e.target.closest('[data-go]');
+  if(g&&g.dataset.go!=='')go(+g.dataset.go);
+});
+document.getElementById('menuBtn').addEventListener('click',()=>side.classList.toggle('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')side.classList.remove('open')});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#aula-(\d+)$/);if(m)go(+m[1]-1)});
+
+if(location.protocol==='file:') document.getElementById('note').textContent='Atenção: aberto direto do computador (file://) o YouTube recusa tocar o vídeo dentro da página. Rode com "npx serve ." e abra pelo http://localhost:3000 — aí o vídeo toca aqui dentro.';
+
+const m=location.hash.match(/^#aula-(\d+)$/);
+go(m?+m[1]-1:0,false);
+}
+</script>
+</body>
+</html>
