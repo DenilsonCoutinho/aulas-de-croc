@@ -5,7 +5,9 @@ const APP_URL =
   process.env.APP_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+    : process.env.NODE_ENV === "production"
+      ? "https://aulasdecroche.vercel.app"
+      : "http://localhost:3000");
 const REMETENTE = process.env.EMAIL_FROM ?? `"Aulas de Crochê" <${process.env.SMTP_USER}>`;
 
 function transportador() {

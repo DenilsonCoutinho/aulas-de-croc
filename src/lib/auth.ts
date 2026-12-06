@@ -9,7 +9,9 @@ const DIA = 60 * 60 * 24;
 // Na Vercel, sem BETTER_AUTH_URL definido, usa o domínio de produção do projeto.
 const urlProducao = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : undefined;
+  : process.env.NODE_ENV === "production"
+    ? "https://aulasdecroche.vercel.app"
+    : undefined;
 
 export const auth = betterAuth({
   appName: "Aulas de Crochê",
