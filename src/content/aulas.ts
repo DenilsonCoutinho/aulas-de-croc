@@ -298,6 +298,60 @@ export const MODULOS: Modulo[] = [
       "duracao": "19:49"
      }
     ]
+   },
+   {
+    "id": "primeiros-passos/tipos-de-linha-e-barbante",
+    "titulo": "Tipos de linha e barbante",
+    "materiais": "Nada ainda, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "r_fbskzNWw0",
+      "canal": "Crochê de Valor",
+      "duracao": "28:48"
+     },
+     {
+      "youtube": "n3QE_I1Dm9M",
+      "canal": "Ateliê Jéssica Brandão",
+      "duracao": "13:56"
+     }
+    ]
+   },
+   {
+    "id": "primeiros-passos/lacada-inicial-no-corredico",
+    "titulo": "Laçada inicial (nó corrediço)",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "azLFdnza13A",
+      "canal": "Aprendendo Crochê",
+      "duracao": "2:20"
+     },
+     {
+      "youtube": "JPc_zK5dXIg",
+      "canal": "La Kroche",
+      "duracao": "1:42"
+     }
+    ]
+   },
+   {
+    "id": "primeiros-passos/evitar-dor-nas-maos",
+    "titulo": "Evitar dor nas mãos",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "S4iD6dElrDA",
+      "canal": "Dr. Alexandre Mota",
+      "duracao": "10:31"
+     },
+     {
+      "youtube": "cqfXCd3GAv4",
+      "canal": "NaMaria Ferreira",
+      "duracao": "9:21"
+     }
+    ]
    }
   ]
  },
@@ -991,6 +1045,153 @@ export const MODULOS: Modulo[] = [
       "duracao": "5:13"
      }
     ]
+   },
+   {
+    "id": "tecnicas/croche-mosaico",
+    "titulo": "Crochê mosaico",
+    "materiais": "Linhas de 2 cores e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "4SB51LNNof0",
+      "canal": "Tricô, Crochê & Knitting by Luane Correia",
+      "duracao": "37:33"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/croche-c2c-canto-a-canto",
+    "titulo": "Crochê C2C (canto a canto)",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "MQvbR2UFQFI",
+      "canal": "Leila Nunes designer crochê",
+      "duracao": "24:24"
+     },
+     {
+      "youtube": "aJjqBoqBzNs",
+      "canal": "Cintia Nicolau",
+      "duracao": "19:10"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/croche-irlandes",
+    "titulo": "Crochê irlandês",
+    "materiais": "Linha fina e agulha fina",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "rAdP6HBaZcY",
+      "canal": "Marlene Crochês Irlandês",
+      "duracao": "13:18"
+     },
+     {
+      "youtube": "H2cWN-p9E0A",
+      "canal": "Atelier Adriana Nunes",
+      "duracao": "10:06"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/croche-de-grampo",
+    "titulo": "Crochê de grampo",
+    "materiais": "Linha, agulha e grampo",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "nsh9behSQ-s",
+      "canal": "TVSECULO21",
+      "duracao": "13:02"
+     },
+     {
+      "youtube": "LboqaIK5UqM",
+      "canal": "Pontos e Peças Marly Thibes",
+      "duracao": "13:19"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/engomar-e-endurecer-o-croche",
+    "titulo": "Engomar e endurecer o crochê",
+    "materiais": "Peça pronta, goma",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "HLMBKwoZYn4",
+      "canal": "Aventuras da Vovó Zete-Crochê",
+      "duracao": "8:21"
+     },
+     {
+      "youtube": "KpWNkVmdRgc",
+      "canal": "Dona Fonseca",
+      "duracao": "4:19"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/aumento-invisivel",
+    "titulo": "Aumento invisível",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "HxmIyzG8XqI",
+      "canal": "Glê Negri",
+      "duracao": "9:17"
+     },
+     {
+      "youtube": "McEF-yre6XA",
+      "canal": "Marcelo Nunes Croche",
+      "duracao": "13:46"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/diminuicao-invisivel",
+    "titulo": "Diminuição invisível",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "3PMkDXudtGk",
+      "canal": "Círculo Ltda",
+      "duracao": "0:59"
+     },
+     {
+      "youtube": "uXYlpNHtE9o",
+      "canal": "Violeta Crochê",
+      "duracao": "2:08"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/croche-com-linha-fina",
+    "titulo": "Crochê com linha fina",
+    "materiais": "Linha fina e agulha 1,0 a 1,75 mm",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "rC5-ZwToXAQ",
+      "canal": "Tatiane Bourguignon",
+      "duracao": "8:17"
+     }
+    ]
+   },
+   {
+    "id": "tecnicas/cantos-arredondados",
+    "titulo": "Cantos arredondados",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "GivHbJ0r51g",
+      "canal": "Blog do crochê",
+      "duracao": "23:37"
+     }
+    ]
    }
   ]
  },
@@ -1165,6 +1366,24 @@ export const MODULOS: Modulo[] = [
       "youtube": "8kBsr4wTkD0",
       "canal": "Marcelo Nunes Croche",
       "duracao": "21:30"
+     }
+    ]
+   },
+   {
+    "id": "ler-receitas-e-graficos/entender-medidas-e-tamanhos",
+    "titulo": "Entender medidas e tamanhos",
+    "materiais": "Fita métrica",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "RuZOjy1WfDM",
+      "canal": "Professora Simone Eleotério (Lifebaby Sapatinhos)",
+      "duracao": "6:29"
+     },
+     {
+      "youtube": "AVxmdYYZGHU",
+      "canal": "Helena I Criativa I Crochet",
+      "duracao": "7:35"
      }
     ]
    }
@@ -1812,6 +2031,215 @@ export const MODULOS: Modulo[] = [
       "youtube": "bI76Hlbw5eA",
       "canal": "Mateus Tramas & Pontos",
       "duracao": "3:27"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-escadinha",
+    "titulo": "Ponto escadinha",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "ApJx5LLx6u8",
+      "canal": "Crochê Art Requinte",
+      "duracao": "10:48"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-grade",
+    "titulo": "Ponto grade",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "iV3ESD8cvD0",
+      "canal": "Pontos e Peças Marly Thibes",
+      "duracao": "10:48"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-jasmim",
+    "titulo": "Ponto jasmim",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "QdaI4fS4ihc",
+      "canal": "Marcelo Nunes Croche",
+      "duracao": "23:46"
+     },
+     {
+      "youtube": "cHFLPyAQU68",
+      "canal": "@feitoamaoporisa",
+      "duracao": "25:25"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-folha",
+    "titulo": "Ponto folha",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "pgkAljD9CaQ",
+      "canal": "Marcelo Nunes Croche",
+      "duracao": "19:16"
+     },
+     {
+      "youtube": "P-0EGFudmB4",
+      "canal": "Luiza de Lugh crochê (1)",
+      "duracao": "8:00"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-trevo",
+    "titulo": "Ponto trevo",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "fNGZerVkP_Q",
+      "canal": "Samila Flores e Squares.",
+      "duracao": "21:56"
+     },
+     {
+      "youtube": "jQUuIDZ76HI",
+      "canal": "Leves Manualidades",
+      "duracao": "15:36"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-pavao",
+    "titulo": "Ponto pavão",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "aIF9HjuUR6o",
+      "canal": "Claudia Maria - Trico e Croche",
+      "duracao": "12:32"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-canelado",
+    "titulo": "Ponto canelado",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "MqYeap7bhXg",
+      "canal": "Bárbara Kramer",
+      "duracao": "5:30"
+     },
+     {
+      "youtube": "mxGsJyickUQ",
+      "canal": "Ateliê Simone Eleoterio",
+      "duracao": "6:05"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-piramide",
+    "titulo": "Ponto pirâmide",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "5R_UbV9pbhI",
+      "canal": "Arte com EuroRoma",
+      "duracao": "13:13"
+     },
+     {
+      "youtube": "v61_Yxqav9A",
+      "canal": "Rita M - Crochê e Afins",
+      "duracao": "26:30"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-entrelacado",
+    "titulo": "Ponto entrelaçado",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "BBDSbxqNO9E",
+      "canal": "Pontos e Peças Marly Thibes",
+      "duracao": "12:37"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-espinha-de-peixe",
+    "titulo": "Ponto espinha de peixe",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "IB1pK8MWkzI",
+      "canal": "Professor Neddy Ghusmam",
+      "duracao": "20:53"
+     },
+     {
+      "youtube": "6qoYvoBdruI",
+      "canal": "Lany Artes Crochê",
+      "duracao": "28:43"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-bloco",
+    "titulo": "Ponto bloco",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "7HN6M2kRSsU",
+      "canal": "Ateliê MariaRê",
+      "duracao": "9:29"
+     },
+     {
+      "youtube": "EXg3cVuN3VQ",
+      "canal": "Aprendiz Do Croche",
+      "duracao": "11:40"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-flor-de-lis",
+    "titulo": "Ponto flor de lis",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "EkhFKSMHG5w",
+      "canal": "Crochê da NANDA",
+      "duracao": "27:19"
+     }
+    ]
+   },
+   {
+    "id": "pontos-decorativos/ponto-renda",
+    "titulo": "Ponto renda",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "mh1WhzRq9es",
+      "canal": "Jaine Artes em Crochê",
+      "duracao": "20:27"
+     },
+     {
+      "youtube": "kR5d41Y4kb0",
+      "canal": "Flávia Reinholz Atelier",
+      "duracao": "7:32"
      }
     ]
    }
@@ -2513,6 +2941,181 @@ export const MODULOS: Modulo[] = [
       "youtube": "T0KMJGELVkM",
       "canal": "LAR E ARTE",
       "duracao": "14:21"
+     }
+    ]
+   },
+   {
+    "id": "casa/tapete-hexagonal",
+    "titulo": "Tapete hexagonal",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "8ppomVrZPhI",
+      "canal": "Kauana Santos crochê 🧶",
+      "duracao": "37:25"
+     },
+     {
+      "youtube": "pyO6haSKxgw",
+      "canal": "Cleidesouzacroche",
+      "duracao": "38:35"
+     }
+    ]
+   },
+   {
+    "id": "casa/tapete-infantil",
+    "titulo": "Tapete infantil",
+    "materiais": "Barbante colorido e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "DNeoSnRddKM",
+      "canal": "Edinéia Sinatra Artesanatos CROCHÊ",
+      "duracao": "46:07"
+     },
+     {
+      "youtube": "q8i0mStg148",
+      "canal": "Suellen Croche",
+      "duracao": "27:06"
+     }
+    ]
+   },
+   {
+    "id": "casa/tapete-com-franja",
+    "titulo": "Tapete com franja",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "jpOka1KWwGo",
+      "canal": "Ateliê Isabela Fernanda",
+      "duracao": "24:00"
+     }
+    ]
+   },
+   {
+    "id": "casa/capa-de-garrafa",
+    "titulo": "Capa de garrafa",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "mDlsyn783Vg",
+      "canal": "Marcelo Nunes Croche",
+      "duracao": "35:10"
+     },
+     {
+      "youtube": "oXp3nNHroyA",
+      "canal": "Fofuras de Crochê por Léia Ferreira",
+      "duracao": "17:50"
+     }
+    ]
+   },
+   {
+    "id": "casa/luminaria-de-croche",
+    "titulo": "Luminária de crochê",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "Nu9btS87gUI",
+      "canal": "Helen MaretH OFICIAL®",
+      "duracao": "36:11"
+     },
+     {
+      "youtube": "Qu1wPSLbqkw",
+      "canal": "Marcelo Moment!",
+      "duracao": "31:02"
+     }
+    ]
+   },
+   {
+    "id": "casa/toalha-de-mesa",
+    "titulo": "Toalha de mesa",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "-ZxQJQfRQ2Q",
+      "canal": "Vanessa Marcondes",
+      "duracao": "53:53"
+     },
+     {
+      "youtube": "jJk_rQ7GY2Y",
+      "canal": "Um Toque com Crochê",
+      "duracao": "31:46"
+     }
+    ]
+   },
+   {
+    "id": "casa/capa-de-puff",
+    "titulo": "Capa de puff",
+    "materiais": "Fio de malha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "BD-YxKc_cfk",
+      "canal": "Arte & Fios",
+      "duracao": "15:56"
+     },
+     {
+      "youtube": "p0Q47s7B1QQ",
+      "canal": "JNY Crochê",
+      "duracao": "38:27"
+     }
+    ]
+   },
+   {
+    "id": "casa/porta-papel-toalha",
+    "titulo": "Porta-papel-toalha",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "DquMvrTRu60",
+      "canal": "Ivonete croche",
+      "duracao": "23:15"
+     },
+     {
+      "youtube": "9z_Qv-xN-pA",
+      "canal": "Crochê Sunshine",
+      "duracao": "34:01"
+     }
+    ]
+   },
+   {
+    "id": "casa/almofada-de-croche",
+    "titulo": "Almofada de crochê",
+    "materiais": "Linhas coloridas e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "Mfge94O3G_A",
+      "canal": "Marcelo Nunes Croche",
+      "duracao": "52:15"
+     },
+     {
+      "youtube": "IRXHLrIlcn8",
+      "canal": "Studio Boho Crochê",
+      "duracao": "15:36"
+     }
+    ]
+   },
+   {
+    "id": "casa/porta-objetos",
+    "titulo": "Porta-objetos",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "w3fMuDYnS3U",
+      "canal": "Edinéia Sinatra Artesanatos CROCHÊ",
+      "duracao": "32:46"
+     },
+     {
+      "youtube": "wunYheJa7MU",
+      "canal": "VZ crochê",
+      "duracao": "39:22"
      }
     ]
    }
@@ -3339,6 +3942,230 @@ export const MODULOS: Modulo[] = [
       "duracao": "12:03"
      }
     ]
+   },
+   {
+    "id": "moda-e-acessorios/bolsa-redonda",
+    "titulo": "Bolsa redonda",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "foHPgleytyc",
+      "canal": "Fios Thata",
+      "duracao": "29:18"
+     },
+     {
+      "youtube": "uLMogHiPPXk",
+      "canal": "Well Croche",
+      "duracao": "36:50"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/bolsa-tote-sacola",
+    "titulo": "Bolsa tote (sacola)",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "F33wxUdyrgA",
+      "canal": "Biruta Crochê",
+      "duracao": "33:52"
+     },
+     {
+      "youtube": "m6rmAy6e8wI",
+      "canal": "Suellen Pontes",
+      "duracao": "23:37"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/porta-moedas",
+    "titulo": "Porta-moedas",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "leIS0Zqcrno",
+      "canal": "Tata Gardini - Crochê",
+      "duracao": "28:21"
+     },
+     {
+      "youtube": "bWrybSaLOTg",
+      "canal": "VZ crochê",
+      "duracao": "17:58"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/regata",
+    "titulo": "Regata",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "xo6jyhNoyTU",
+      "canal": "Crochê e dicas da Katia",
+      "duracao": "9:42"
+     },
+     {
+      "youtube": "J5t-R_4QqFI",
+      "canal": "Well Croche",
+      "duracao": "35:56"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/sueter-de-croche",
+    "titulo": "Suéter de crochê",
+    "materiais": "Lã e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "4W_a2RWQ_j0",
+      "canal": "Vanessa Artes Crochê",
+      "duracao": "57:33"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/top-de-alcinha",
+    "titulo": "Top de alcinha",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "bfkKtTda6ng",
+      "canal": "áurea",
+      "duracao": "34:40"
+     },
+     {
+      "youtube": "gmXoSd2WQHA",
+      "canal": "Crochê Moda Praia - Jéssica Pinheiro",
+      "duracao": "45:46"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/conjunto-de-praia",
+    "titulo": "Conjunto de praia",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "OLT0nBS_KJs",
+      "canal": "Leticia Berniche - Lê Arts Crochê",
+      "duracao": "29:20"
+     },
+     {
+      "youtube": "2yeSESGiLrc",
+      "canal": "Aprenda Nó de Crochê",
+      "duracao": "32:58"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/laco-de-cabelo",
+    "titulo": "Laço de cabelo",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "4ZOns8bFSNU",
+      "canal": "Tata Gardini - Crochê",
+      "duracao": "22:27"
+     },
+     {
+      "youtube": "FDSGitSUtvc",
+      "canal": "JNY Crochê",
+      "duracao": "12:44"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/presilha-e-piranha-enfeitada",
+    "titulo": "Presilha e piranha enfeitada",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "wGQ97UfvUDk",
+      "canal": "Rose Castilho Crochê",
+      "duracao": "14:31"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/choker",
+    "titulo": "Choker",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "K8eGi2oP42Q",
+      "canal": "Gabi Rubi",
+      "duracao": "16:03"
+     },
+     {
+      "youtube": "On1ikBXPQ8Q",
+      "canal": "Croche Ponto a Ponto",
+      "duracao": "8:43"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/estojo-escolar",
+    "titulo": "Estojo escolar",
+    "materiais": "Barbante e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "60zuumwgEOE",
+      "canal": "Jennyfer Artes Crochê",
+      "duracao": "32:07"
+     },
+     {
+      "youtube": "_US9XnblpeI",
+      "canal": "Rosalha Xavier",
+      "duracao": "21:56"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/polaina-adulto",
+    "titulo": "Polaina adulto",
+    "materiais": "Lã e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "irYSLDwr-Yg",
+      "canal": "Neia Oliveira Crochê",
+      "duracao": "13:18"
+     },
+     {
+      "youtube": "vXHwoebmGlE",
+      "canal": "Ateliê Cris Souza - Artes em Crochê",
+      "duracao": "13:51"
+     }
+    ]
+   },
+   {
+    "id": "moda-e-acessorios/bolsa-de-ombro-tipo-baguete",
+    "titulo": "Bolsa de ombro tipo baguete",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "w5PaD-LdHn8",
+      "canal": "@feitoamaoporisa",
+      "duracao": "50:40"
+     },
+     {
+      "youtube": "pwyk0q6pV6o",
+      "canal": "Faz Crochê",
+      "duracao": "39:05"
+     }
+    ]
    }
   ]
  },
@@ -3773,6 +4600,122 @@ export const MODULOS: Modulo[] = [
       "youtube": "pc15-vymRF4",
       "canal": "Dona Boneca Crochet",
       "duracao": "29:00"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/sapatinho-bota",
+    "titulo": "Sapatinho bota",
+    "materiais": "Linha de bebê e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "bxuPOLbXGW0",
+      "canal": "Crochê Arte de Amar e mais 3",
+      "duracao": "13:43"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/prendedor-de-chupeta",
+    "titulo": "Prendedor de chupeta",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "UWQz62tfIVo",
+      "canal": "Jessica Santos - Mundo do amigurumi",
+      "duracao": "21:13"
+     },
+     {
+      "youtube": "azyYdYYpk1c",
+      "canal": "Ateliê da Jô",
+      "duracao": "10:10"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/vestido-de-batizado",
+    "titulo": "Vestido de batizado",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "ZfL6zH7SFSU",
+      "canal": "Dira crochê",
+      "duracao": "43:59"
+     },
+     {
+      "youtube": "Y-w4VXgIpaU",
+      "canal": "Dayse Arte em crochê",
+      "duracao": "1:12:09"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/shortinho-de-bebe",
+    "titulo": "Shortinho de bebê",
+    "materiais": "Linha de bebê e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "1kaCExjfqmM",
+      "canal": "Croche Bello Estilo Profa Mari",
+      "duracao": "13:53"
+     },
+     {
+      "youtube": "btuUC_bwVRc",
+      "canal": "Nathália do Vale Crochê",
+      "duracao": "35:00"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/touca-de-ursinho",
+    "titulo": "Touca de ursinho",
+    "materiais": "Lã e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "mPiQO2vekEE",
+      "canal": "Mari Oliveira Ateliê",
+      "duracao": "5:58"
+     },
+     {
+      "youtube": "pq2mP1s9-Ck",
+      "canal": "Rosiani Assis - Croche e Amigurumi",
+      "duracao": "36:32"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/manta-de-bebe-de-quadradinhos",
+    "titulo": "Manta de bebê de quadradinhos",
+    "materiais": "Linhas e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "hGbRaWm_7kQ",
+      "canal": "Nanda Crochês",
+      "duracao": "56:57"
+     },
+     {
+      "youtube": "tkMOcd5sPoo",
+      "canal": "Lillian Crochê & Cursos com Amor",
+      "duracao": "40:22"
+     }
+    ]
+   },
+   {
+    "id": "bebe-e-infantil/fantasia-de-bebe",
+    "titulo": "Fantasia de bebê",
+    "materiais": "Lã e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "WXXbU4dzWJ4",
+      "canal": "Fofuras de Crochê por Léia Ferreira",
+      "duracao": "52:18"
      }
     ]
    }
@@ -4376,6 +5319,331 @@ export const MODULOS: Modulo[] = [
       "duracao": "50:06"
      }
     ]
+   },
+   {
+    "id": "amigurumi/golfinho",
+    "titulo": "Golfinho",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "g3NyVSgaWVA",
+      "canal": "Bruna Yamagami",
+      "duracao": "32:15"
+     },
+     {
+      "youtube": "1crnG0raNPI",
+      "canal": "Ateliê Roberta Artes",
+      "duracao": "29:59"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/tubarao",
+    "titulo": "Tubarão",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "_l4efqy2Lu4",
+      "canal": "ART DA THA",
+      "duracao": "26:12"
+     },
+     {
+      "youtube": "DDslKWKCIM0",
+      "canal": "Crochê da Nilva",
+      "duracao": "27:37"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/cavalo",
+    "titulo": "Cavalo",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "HTbmocQMrAM",
+      "canal": "Carli'art Crochê 🧶",
+      "duracao": "36:42"
+     },
+     {
+      "youtube": "48pXcXyb_P4",
+      "canal": "anapinheiro.croche",
+      "duracao": "1:08:09"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/tigre",
+    "titulo": "Tigre",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "j_bV-Cw_RBk",
+      "canal": "Tiago Amigurumi",
+      "duracao": "57:44"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/coala",
+    "titulo": "Coala",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "IF1b3Fv5Ju8",
+      "canal": "Two Bee - Bia Moraes",
+      "duracao": "37:23"
+     },
+     {
+      "youtube": "J210zQnUbF8",
+      "canal": "Tia Beth Crochês",
+      "duracao": "1:04:33"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/bicho-preguica",
+    "titulo": "Bicho-preguiça",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "5_9pnG1FqfE",
+      "canal": "zhaia croche",
+      "duracao": "25:02"
+     },
+     {
+      "youtube": "I0aBLdXSM_o",
+      "canal": "Lamuca Ateliê",
+      "duracao": "25:51"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/ourico",
+    "titulo": "Ouriço",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "jN84kNdvnWU",
+      "canal": "ART DA THA",
+      "duracao": "20:56"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/borboleta",
+    "titulo": "Borboleta",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "PVn2LZNX_lA",
+      "canal": "Vanessa Marcondes",
+      "duracao": "18:34"
+     },
+     {
+      "youtube": "Y5dRvE1IcCY",
+      "canal": "mineirinha do crochê",
+      "duracao": "12:48"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/flamingo",
+    "titulo": "Flamingo",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "Bg2udlRkYL8",
+      "canal": "Ateliê da Vik",
+      "duracao": "25:01"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/tartaruga",
+    "titulo": "Tartaruga",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "b4gFyKlAzcU",
+      "canal": "Meg crochê",
+      "duracao": "46:23"
+     },
+     {
+      "youtube": "6LgiUJY83m4",
+      "canal": "Ateliê Jéssica Brandão",
+      "duracao": "37:39"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/cobrinha",
+    "titulo": "Cobrinha",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "0MbNdbCWUGA",
+      "canal": "PETS REALISTAS DA JU",
+      "duracao": "22:49"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/sereia",
+    "titulo": "Sereia",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "t7gZctQv2B0",
+      "canal": "Feito a Mão Por Mari Trevisan",
+      "duracao": "34:08"
+     },
+     {
+      "youtube": "XKqXC-N5HB0",
+      "canal": "FofurAmi's",
+      "duracao": "48:04"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/arco-iris",
+    "titulo": "Arco-íris",
+    "materiais": "Linhas coloridas, agulha e enchimento",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "NHmR2P1jg84",
+      "canal": "Dazz Crochê",
+      "duracao": "20:36"
+     },
+     {
+      "youtube": "adU7BznFzOM",
+      "canal": "Isa Cria",
+      "duracao": "22:23"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/nuvem",
+    "titulo": "Nuvem",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "_KCFKQAdAW8",
+      "canal": "Dona Maria Crocheteira",
+      "duracao": "38:02"
+     },
+     {
+      "youtube": "tCUcnD-Htz0",
+      "canal": "Preta Lotti",
+      "duracao": "28:13"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/abacate",
+    "titulo": "Abacate",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "UbkhgzStGvA",
+      "canal": "Linha Moderna",
+      "duracao": "34:34"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/cogumelo",
+    "titulo": "Cogumelo",
+    "materiais": "Linha, agulha e enchimento",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "KkhLEDYBhd8",
+      "canal": "Lilian Mantovani - Criative-se!",
+      "duracao": "21:24"
+     },
+     {
+      "youtube": "P8d2ZiF6dds",
+      "canal": "Arte Anna",
+      "duracao": "19:51"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/dinossauro",
+    "titulo": "Dinossauro",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "o3XE7Lg_zys",
+      "canal": "Tiago Amigurumi",
+      "duracao": "1:03:48"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/panda",
+    "titulo": "Panda",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "ANEzRYPaNUU",
+      "canal": "Pamela Barbosa Amigurumi",
+      "duracao": "42:33"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/rato",
+    "titulo": "Rato",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "5eg_oSaDnE4",
+      "canal": "Diva Crochetaria",
+      "duracao": "25:38"
+     },
+     {
+      "youtube": "G2gRChjAPd0",
+      "canal": "Márcia Souza Crochê",
+      "duracao": "42:17"
+     }
+    ]
+   },
+   {
+    "id": "amigurumi/hipopotamo",
+    "titulo": "Hipopótamo",
+    "materiais": "Linha, agulha, enchimento e olhos",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "MXyRwf5Ue7o",
+      "canal": "Tiago Amigurumi",
+      "duracao": "40:14"
+     },
+     {
+      "youtube": "OO3clLPaFOI",
+      "canal": "Rozangela Mendes Crochê",
+      "duracao": "46:11"
+     }
+    ]
    }
   ]
  },
@@ -4719,6 +5987,186 @@ export const MODULOS: Modulo[] = [
       "duracao": "36:59"
      }
     ]
+   },
+   {
+    "id": "datas-especiais/gorro-de-papai-noel",
+    "titulo": "Gorro de Papai Noel",
+    "materiais": "Linha vermelha e branca, agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "fjwn2wLSCm8",
+      "canal": "Suellen Pontes",
+      "duracao": "34:40"
+     },
+     {
+      "youtube": "GcFkkDJt0g8",
+      "canal": "Laura Gonçalves | Crochê",
+      "duracao": "34:20"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/porta-talher-natalino",
+    "titulo": "Porta-talher natalino",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "Hp0perWhX2Y",
+      "canal": "Nanda Crochês",
+      "duracao": "25:11"
+     },
+     {
+      "youtube": "XcTpvDd8lRE",
+      "canal": "Amor em Crochê",
+      "duracao": "23:27"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/cenoura-de-pascoa",
+    "titulo": "Cenoura de Páscoa",
+    "materiais": "Linha laranja e verde, agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "a9Txq8bRtEw",
+      "canal": "Arte Anna",
+      "duracao": "14:55"
+     },
+     {
+      "youtube": "VFncUyPXaU4",
+      "canal": "Franci Klein Crochê",
+      "duracao": "5:44"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/laco-outubro-rosa",
+    "titulo": "Laço Outubro Rosa",
+    "materiais": "Linha rosa e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "uTsP_nmqwUI",
+      "canal": "Agnes Lakkas",
+      "duracao": "7:46"
+     },
+     {
+      "youtube": "fzFHIKK3qKM",
+      "canal": "Novelo Rosa",
+      "duracao": "8:33"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/lembrancinha-de-dia-dos-pais",
+    "titulo": "Lembrancinha de Dia dos Pais",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "XUMJjluaafo",
+      "canal": "Pittys Arts",
+      "duracao": "18:28"
+     },
+     {
+      "youtube": "xkiN8kujDSs",
+      "canal": "Andreia Paula Crochê",
+      "duracao": "24:17"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/lembrancinha-de-aniversario",
+    "titulo": "Lembrancinha de aniversário",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "_swKk7vGXb0",
+      "canal": "Bem Tramado",
+      "duracao": "29:18"
+     },
+     {
+      "youtube": "WUVZRuI-SMc",
+      "canal": "Deisi Cardoso",
+      "duracao": "20:34"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/bota-de-natal",
+    "titulo": "Bota de Natal",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "rpu3PhX13kI",
+      "canal": "Nanda Crochês",
+      "duracao": "33:07"
+     },
+     {
+      "youtube": "XdsElyYTCE4",
+      "canal": "Edi Art Crochê",
+      "duracao": "40:42"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/bola-de-natal",
+    "titulo": "Bola de Natal",
+    "materiais": "Linha, agulha e bola",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "f5ytXlLO_AU",
+      "canal": "Camila Passadori handmade",
+      "duracao": "38:44"
+     },
+     {
+      "youtube": "AJnFjGZOB_o",
+      "canal": "Tia Graça - Arte aos 4 Ventos",
+      "duracao": "25:15"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/caixinha-de-pascoa",
+    "titulo": "Caixinha de Páscoa",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "diJp9R1lmio",
+      "canal": "Mimos da Jô Ateliê",
+      "duracao": "24:35"
+     },
+     {
+      "youtube": "L8iurk521F8",
+      "canal": "Siane Arte em crochê",
+      "duracao": "26:04"
+     }
+    ]
+   },
+   {
+    "id": "datas-especiais/lembrancinha-de-batizado",
+    "titulo": "Lembrancinha de batizado",
+    "materiais": "Linha e agulha",
+    "peca": true,
+    "videos": [
+     {
+      "youtube": "mlC15G6BNMc",
+      "canal": "Naty Neves Ateliê - Crochê",
+      "duracao": "23:33"
+     },
+     {
+      "youtube": "JAdQc4WpRM8",
+      "canal": "A Crocheterapia - Angela Biazim",
+      "duracao": "9:21"
+     }
+    ]
    }
   ]
  },
@@ -4993,6 +6441,150 @@ export const MODULOS: Modulo[] = [
       "youtube": "v8XUFGuD1Os",
       "canal": "Vanessa Artes Crochê",
       "duracao": "25:17"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/etiqueta-e-tag-da-marca",
+    "titulo": "Etiqueta e tag da marca",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "tW1deR1B13M",
+      "canal": "Alê Amaral",
+      "duracao": "12:28"
+     },
+     {
+      "youtube": "sD4DF-rJfg0",
+      "canal": "Edinéia Sinatra Artesanatos CROCHÊ",
+      "duracao": "6:27"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/calcular-gasto-de-linha",
+    "titulo": "Calcular gasto de linha",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "A_PhOIcJO-k",
+      "canal": "Juliana Lepinsk Consultoria de Fios",
+      "duracao": "14:15"
+     },
+     {
+      "youtube": "QYhVK8T0GkA",
+      "canal": "Vana Crochet",
+      "duracao": "2:04"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/enviar-pelos-correios",
+    "titulo": "Enviar pelos Correios",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "tBhjA2vZVTA",
+      "canal": "Jennyfer Artes Crochê",
+      "duracao": "21:08"
+     },
+     {
+      "youtube": "Xuvzc0HkJmo",
+      "canal": "Sara Crochê",
+      "duracao": "21:56"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/produzir-mais-rapido",
+    "titulo": "Produzir mais rápido",
+    "materiais": "Linha e agulha",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "ZOnu2ahVz_k",
+      "canal": "NaMaria Ferreira",
+      "duracao": "7:38"
+     },
+     {
+      "youtube": "sWu-khQM0uo",
+      "canal": "Anne Galante - Escola de Artes Manuais",
+      "duracao": "9:34"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/pecas-para-vender-no-verao",
+    "titulo": "Peças para vender no verão",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "T9sVFc6BRjg",
+      "canal": "by Sah Gomez",
+      "duracao": "11:07"
+     },
+     {
+      "youtube": "la5BjyWUPdg",
+      "canal": "Sou Lari Cristina",
+      "duracao": "17:46"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/abrir-sua-loja-de-croche",
+    "titulo": "Abrir sua loja de crochê",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "vN6Fv0O5xis",
+      "canal": "Grazielle Pereira - Renda digital",
+      "duracao": "22:00"
+     },
+     {
+      "youtube": "4g769hYzj8Y",
+      "canal": "by Sah Gomez",
+      "duracao": "16:13"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/montar-kit-para-presente",
+    "titulo": "Montar kit para presente",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "PjmfCSAD_7Q",
+      "canal": "Cleidesouzacroche",
+      "duracao": "18:08"
+     },
+     {
+      "youtube": "VeYpqKQuqXk",
+      "canal": "Camila Campos Crochê",
+      "duracao": "16:00"
+     }
+    ]
+   },
+   {
+    "id": "transformar-em-renda/vender-croche-pela-internet",
+    "titulo": "Vender crochê pela internet",
+    "materiais": "Nada, só assistir",
+    "peca": false,
+    "videos": [
+     {
+      "youtube": "wcLGCEC2AS4",
+      "canal": "Sara Crochê",
+      "duracao": "22:03"
+     },
+     {
+      "youtube": "EvL5UdU3rsE",
+      "canal": "Jhennifer | Comfy Crochê",
+      "duracao": "22:45"
      }
     ]
    }

@@ -4,12 +4,12 @@ import { ICONES } from "@/content/icones";
 import "./vendas.css";
 
 export const metadata: Metadata = {
-  title: "Aulas de Crochê · 281 aulas do primeiro ponto às peças que vendem",
+  title: "Aulas de Crochê · 375 aulas do primeiro ponto às peças que vendem",
   description:
-    "281 aulas de crochê em vídeo, organizadas em 10 módulos, com 2 explicações por aula. Acesso pelo celular por R$ 19,90, pagamento único.",
+    "375 aulas de crochê em vídeo, organizadas em 10 módulos, com 2 explicações por aula. Acesso pelo celular por R$ 19,90, pagamento único.",
   openGraph: {
     title: "Aulas de Crochê · do primeiro ponto às peças que vendem",
-    description: "281 aulas em vídeo, 10 módulos, 2 explicações por aula. R$ 19,90, pagamento único.",
+    description: "375 aulas em vídeo, 10 módulos, 2 explicações por aula. R$ 19,90, pagamento único.",
     images: [{ url: "/capa.png", width: 1080, height: 1080 }],
     locale: "pt_BR",
     type: "website",
