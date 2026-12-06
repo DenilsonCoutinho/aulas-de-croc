@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aulasdecroche.vercel.app"),
   title: "Aulas de Crochê",
   description: "Aulas de crochê organizadas do zero às peças que vendem.",
   appleWebApp: { capable: true, title: "Crochê", statusBarStyle: "default" },
