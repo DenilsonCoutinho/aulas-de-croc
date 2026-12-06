@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Checagem rápida (otimista): só confere se o cookie de sessão existe.
 // A checagem completa, no banco, é feita por getUsuario() em cada página logada.
-const PUBLICAS = ["/entrar", "/esqueci-senha"];
+const PUBLICAS = ["/entrar", "/esqueci-senha", "/vendas"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
