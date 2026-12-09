@@ -32,6 +32,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .logo{display:flex;align-items:center;gap:10px;color:var(--wine)}
 .logo h1{color:var(--ink)}
 .logo svg{width:32px;height:32px}
+.logo img{width:40px;height:auto;display:block}
 .note{font-size:15px;color:var(--soft);background:var(--card);border:1px dashed var(--stitch);border-radius:12px;padding:10px 12px;margin:4px 0 12px}
 
 
@@ -144,6 +145,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* ── Telas de entrar, esqueci a senha e conta ── */
 .auth{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
 .auth-marca{display:flex;align-items:center;gap:10px;color:var(--wine);font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:20px}
+.auth-marca img{width:52px;height:auto;display:block}
 .auth-marca svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .auth-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 22px;box-shadow:var(--shadow);outline:1px dashed var(--stitch);outline-offset:-8px}
 .auth-card h1{font-size:30px;line-height:1.15;margin:0 0 6px}

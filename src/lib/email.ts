@@ -26,7 +26,7 @@ function moldura(titulo: string, corpo: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;padding:32px">
 <tr><td>
-<p style="margin:0 0 4px;font-size:15px;font-weight:bold;color:#9A4560">Aulas de Crochê</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr><td style="padding-right:10px"><img src="https://aulasdecroche.vercel.app/logo-email.png" width="60" height="50" alt="" style="display:block;border:0"></td><td style="font-family:Georgia,serif;font-size:20px;color:#3A2A22">Aulas de <i style="color:#9A4560">Crochê</i></td></tr></table>
 <h1 style="margin:0 0 18px;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2;color:#3A2A22">${titulo}</h1>
 ${corpo}
 <p style="margin:28px 0 0;font-size:13px;color:#7A685B">Não encontrou este e-mail de primeira? Ele pode ter ido para Promoções ou Spam. Marque como "não é spam" para receber os próximos.</p>

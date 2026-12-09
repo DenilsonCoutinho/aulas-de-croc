@@ -97,7 +97,7 @@ export function iniciar(root, { modulos, estado, nome }) {
     const nx = (S.ultima != null && !S.feitas[S.ultima]) ? A[S.ultima] : A.find(a => !S.feitas[a.i]) || A[0];
     const v = nx.v[escolha(nx)];
     const primeiro = (nome || '').split(' ')[0];
-    top.innerHTML = `<div class="logo">${I('yarn')}<h1>Aulas de Crochê</h1></div><a class="conta" href="/conta" aria-label="Minha conta">${I('user')}</a>`;
+    top.innerHTML = `<div class="logo"><img src="/logo.svg" alt="" width="40" height="32"><h1>Aulas de Crochê</h1></div><a class="conta" href="/conta" aria-label="Minha conta">${I('user')}</a>`;
     view.innerHTML = `
      <div class="hello"><h2>${f ? `Que bom te ver${primeiro && primeiro != 'Aluna' ? ', ' + esc(primeiro) : ''}!` : 'Vamos crochetar?'}</h2><p>${f ? 'Continue de onde você parou.' : 'Comece pela primeira aula, no seu ritmo.'}</p></div>
      <div class="prog"><b>${f}</b> de ${tot} aulas feitas<div class="bar"><i style="width:${f/tot*100}%"></i></div></div>
