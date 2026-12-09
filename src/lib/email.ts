@@ -40,14 +40,22 @@ ${corpo}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
+function campo(rotulo: string, valor: string, mono: boolean) {
+  const fonte = mono ? "font-family:'Courier New',Courier,monospace;font-size:24px;letter-spacing:1px" : "font-size:18px";
+  return `<tr><td style="padding:0 0 12px">
+<p style="margin:0 0 6px;font-size:13px;font-weight:bold;color:#76525C;text-transform:uppercase;letter-spacing:.5px">${rotulo}</p>
+<div style="background:#ffffff;border:2px dashed #D9A5B5;border-radius:12px;padding:14px 16px;${fonte};font-weight:bold;color:#2B1419;-webkit-user-select:all;user-select:all;word-break:break-all">${valor}</div>
+</td></tr>`;
+}
+
 function caixaAcesso(email: string, senha: string) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBE3EA;border-radius:14px;padding:18px 20px;margin:0 0 20px">
-<tr><td style="font-size:16px;line-height:1.9">
-<strong>Site:</strong> <a href="${APP_URL}" style="color:#8E2A4B">${APP_URL}</a><br>
-<strong>E-mail:</strong> ${email}<br>
-<strong>Senha:</strong> <span style="font-family:monospace;font-size:19px">${senha}</span>
-</td></tr></table>
-<p style="margin:0 0 20px"><a href="${APP_URL}/entrar" style="display:inline-block;background:#8E2A4B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 26px;border-radius:14px">Entrar nas aulas</a></p>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBE3EA;border-radius:14px;padding:18px 18px 8px;margin:0 0 12px">
+${campo("Seu e-mail", email, false)}
+${campo("Sua senha", senha, true)}
+</table>
+<p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#76525C">Para copiar: toque e segure no e-mail ou na senha e escolha <strong>Copiar</strong>.</p>
+<p style="margin:0 0 20px"><a href="${APP_URL}/entrar" style="display:inline-block;background:#8E2A4B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 26px;border-radius:14px">Entrar nas aulas</a></p>
+<p style="margin:0 0 20px;font-size:14px;color:#76525C">Site: <a href="${APP_URL}" style="color:#8E2A4B">${APP_URL.replace(/^https?:\/\//, "")}</a></p>`;
 }
 
 export async function enviarAcesso(para: string, nome: string, senha: string) {
