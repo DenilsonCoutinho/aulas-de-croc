@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { MODULOS } from "@/content/aulas";
 import { ICONES } from "@/content/icones";
 import "./vendas.css";
@@ -70,6 +71,19 @@ function Celular({ src, alt, className = "" }: { src: string; alt: string; class
 export default function Vendas() {
   return (
     <div className="v">
+      <Script id="meta-pixel-aulas" strategy="afterInteractive">{`
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+        (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        if (!window.__aulasPixelInitialized) {
+          window.__aulasPixelInitialized = true;
+          fbq('init','1797927608166880');
+        }
+        fbq('trackSingle','1797927608166880','PageView');
+        fbq('trackSingle','1797927608166880','ViewContent',{content_name:'Aulas de Crochê',content_type:'product',value:19.90,currency:'BRL'});
+      `}</Script>
       {/* ───── Topo ───── */}
       <header className="v-hero">
         <div className="v-wrap v-hero-in">
