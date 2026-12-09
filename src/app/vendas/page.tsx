@@ -4,12 +4,12 @@ import { ICONES } from "@/content/icones";
 import "./vendas.css";
 
 export const metadata: Metadata = {
-  title: "Aulas de Crochê · 375 aulas do primeiro ponto às peças que vendem",
+  title: "Aulas de Crochê · 962 aulas do primeiro ponto às peças que vendem",
   description:
-    "375 aulas de crochê em vídeo, organizadas em 10 módulos, com 2 explicações por aula. Acesso pelo celular por R$ 19,90, pagamento único.",
+    "962 aulas de crochê em vídeo, organizadas em 10 módulos, com até 2 explicações por aula. Acesso pelo celular por R$ 19,90, pagamento único.",
   openGraph: {
     title: "Aulas de Crochê · do primeiro ponto às peças que vendem",
-    description: "375 aulas em vídeo, 10 módulos, 2 explicações por aula. R$ 19,90, pagamento único.",
+    description: "962 aulas em vídeo, 10 módulos, até 2 explicações por aula. R$ 19,90, pagamento único.",
     images: [{ url: "/capa.png", width: 1080, height: 1080 }],
     locale: "pt_BR",
     type: "website",
@@ -59,7 +59,7 @@ export default function Vendas() {
             <span className="v-pill">Curso completo em vídeo</span>
             <h1>Aprenda crochê do primeiro ponto às peças que vendem</h1>
             <p className="v-lead">
-              <b>{TOTAL} aulas</b> organizadas em 10 módulos, com <b>2 explicações por aula</b> para você escolher a que entende melhor.
+              <b>{TOTAL} aulas</b> organizadas em 10 módulos, com <b>até 2 explicações por aula</b> para você escolher a que entende melhor.
               Tudo pelo celular, no seu ritmo.
             </p>
             <Botao />
@@ -104,7 +104,7 @@ export default function Vendas() {
           <h2>Como funciona</h2>
           <ol className="v-passos">
             <li><span>1</span><div><b>Escolha o módulo</b><p>Comece pelos primeiros passos ou vá direto para a peça que quer fazer.</p></div></li>
-            <li><span>2</span><div><b>Assista e escolha a explicação</b><p>Cada aula tem duas opções: uma mais direta e outra mais detalhada. Use a que for melhor para você.</p></div></li>
+            <li><span>2</span><div><b>Assista e escolha a explicação</b><p>A maioria das aulas tem duas opções: uma mais direta e outra mais detalhada. Use a que for melhor para você.</p></div></li>
             <li><span>3</span><div><b>Marque “Já aprendi”</b><p>Seu progresso fica salvo. Na próxima vez, você continua de onde parou.</p></div></li>
           </ol>
         </div>
@@ -135,7 +135,7 @@ export default function Vendas() {
         <div className="v-wrap">
           <h2>Feito para ser fácil</h2>
           <div className="v-difs">
-            <div><Icone nome="cap" /><b>2 explicações por aula</b><p>Se uma professora não ficou clara, assista a outra.</p></div>
+            <div><Icone nome="cap" /><b>Até 2 explicações por aula</b><p>Se uma professora não ficou clara, assista a outra.</p></div>
             <div><Icone nome="hand" /><b>Aulas para canhotas</b><p>Correntinha, ponto baixo e ponto alto com professora canhota.</p></div>
             <div><Icone nome="checkc" /><b>Progresso salvo</b><p>Marque o que já aprendeu e veja quanto falta.</p></div>
             <div><Icone nome="search" /><b>Busca de aulas</b><p>Digite “bolsa” ou “sapatinho” e encontre na hora.</p></div>
@@ -164,7 +164,7 @@ export default function Vendas() {
             <h2>Aulas de Crochê</h2>
             <ul>
               <li><Icone nome="check" /><span>{TOTAL} aulas em vídeo, em 10 módulos</span></li>
-              <li><Icone nome="check" /><span>2 explicações por aula</span></li>
+              <li><Icone nome="check" /><span>Até 2 explicações por aula</span></li>
               <li><Icone nome="check" /><span>{PECAS} peças completas: casa, moda, bebê, amigurumi e datas</span></li>
               <li><Icone nome="check" /><span>Módulo de como precificar, fotografar e vender</span></li>
               <li><Icone nome="check" /><span>Progresso salvo e busca de aulas</span></li>
@@ -182,7 +182,7 @@ export default function Vendas() {
         <details><summary>Preciso saber alguma coisa de crochê?</summary><p>Não. O primeiro módulo ensina desde quais materiais comprar e como segurar a agulha.</p></details>
         <details><summary>Como recebo o acesso?</summary><p>Logo depois da compra, chega no seu e-mail o link, seu login e sua senha. Se não achar, olhe em Promoções ou Spam.</p></details>
         <details><summary>Funciona no celular?</summary><p>Sim. Foi feito pensando no celular: é só entrar pelo navegador. Dá para colocar um atalho na tela inicial.</p></details>
-        <details><summary>As aulas são de quem?</summary><p>São aulas de professoras de crochê brasileiras que publicam no YouTube, com o nome de cada uma em todas as aulas. O que você recebe aqui é a seleção e a organização: as melhores aulas de cada assunto numa trilha só, com duas opções de explicação, progresso salvo e busca.</p></details>
+        <details><summary>As aulas são de quem?</summary><p>São aulas de professoras de crochê brasileiras que publicam no YouTube, com o nome de cada uma em todas as aulas. O que você recebe aqui é a seleção e a organização: as melhores aulas de cada assunto numa trilha só, com até duas opções de explicação, progresso salvo e busca.</p></details>
         <details><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. É um pagamento único de R$ {PRECO}.</p></details>
         <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Kiwify.</p></details>
       </section>
