@@ -153,3 +153,11 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .conta{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--wine);margin-left:auto;text-decoration:none}
 .tag em.n{font-style:normal;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--wine) 14%,transparent);color:var(--wine);border-radius:99px;padding:0 7px;margin-left:2px}
 .tag.on em.n{background:#fff3;color:#fff}
+.copiar-campo{border:2px solid var(--line);border-radius:16px;padding:12px 12px 12px 14px;background:var(--bg)}
+.copiar-campo.foco{border-color:var(--wine)}
+.copiar-rotulo{display:block;font-size:14px;font-weight:800;color:var(--soft);margin-bottom:4px}
+.copiar-linha{display:flex;align-items:center;gap:10px}
+.copiar-valor{flex:1;min-width:0;font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.copiar-valor.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.5px}
+.copiar-botao{flex-shrink:0;min-height:48px;min-width:104px;border-radius:12px;background:var(--wineb);color:#fff;font-weight:800;font-size:16px}
+.copiar-botao.ok{background:var(--ok)}

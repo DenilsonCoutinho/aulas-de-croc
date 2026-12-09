@@ -1,5 +1,6 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { cifrarAcesso } from "./copiar";
 
 const APP_URL =
   process.env.APP_URL ||
@@ -40,21 +41,23 @@ ${corpo}
 </td></tr></table></td></tr></table></body></html>`;
 }
 
-function campo(rotulo: string, valor: string, mono: boolean) {
+function campo(rotulo: string, valor: string, mono: boolean, link: string, textoBotao: string) {
   const fonte = mono ? "font-family:'Courier New',Courier,monospace;font-size:24px;letter-spacing:1px" : "font-size:18px";
-  return `<tr><td style="padding:0 0 12px">
+  return `<tr><td style="padding:0 0 16px">
 <p style="margin:0 0 6px;font-size:13px;font-weight:bold;color:#76525C;text-transform:uppercase;letter-spacing:.5px">${rotulo}</p>
 <div style="background:#ffffff;border:2px dashed #D9A5B5;border-radius:12px;padding:14px 16px;${fonte};font-weight:bold;color:#2B1419;-webkit-user-select:all;user-select:all;word-break:break-all">${valor}</div>
+<a href="${link}" style="display:inline-block;margin-top:8px;background:#ffffff;color:#8E2A4B;border:2px solid #8E2A4B;text-decoration:none;font-weight:bold;font-size:15px;padding:10px 18px;border-radius:12px">${textoBotao}</a>
 </td></tr>`;
 }
 
 function caixaAcesso(email: string, senha: string) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBE3EA;border-radius:14px;padding:18px 18px 8px;margin:0 0 12px">
-${campo("Seu e-mail", email, false)}
-${campo("Sua senha", senha, true)}
+  const d = cifrarAcesso(email, senha);
+  const copiar = (c: string) => `${APP_URL}/copiar?d=${d}&c=${c}`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBE3EA;border-radius:14px;padding:18px 18px 4px;margin:0 0 20px">
+${campo("Seu e-mail", email, false, copiar("email"), "Copiar e-mail")}
+${campo("Sua senha", senha, true, copiar("senha"), "Copiar senha")}
 </table>
-<p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:#76525C">Para copiar: toque e segure no e-mail ou na senha e escolha <strong>Copiar</strong>.</p>
-<p style="margin:0 0 20px"><a href="${APP_URL}/entrar" style="display:inline-block;background:#8E2A4B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 26px;border-radius:14px">Entrar nas aulas</a></p>
+<p style="margin:0 0 20px"><a href="${copiar("senha")}" style="display:inline-block;background:#8E2A4B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 26px;border-radius:14px">Entrar nas aulas</a></p>
 <p style="margin:0 0 20px;font-size:14px;color:#76525C">Site: <a href="${APP_URL}" style="color:#8E2A4B">${APP_URL.replace(/^https?:\/\//, "")}</a></p>`;
 }
 
