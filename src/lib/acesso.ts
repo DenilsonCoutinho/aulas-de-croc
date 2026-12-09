@@ -1,14 +1,20 @@
 import "server-only";
+import { randomBytes } from "node:crypto";
 import { auth } from "./auth";
 
 // O plugin admin adiciona "banned" ao usuário, mas o tipo interno não sabe disso.
 const estaBloqueado = (u: object) => (u as { banned?: boolean | null }).banned === true;
-import { enviarAcesso, enviarNovaSenha } from "./email";
-import { gerarSenha } from "./senha";
+
+/** Manda o e-mail com o link para criar (ou trocar) a senha. */
+async function mandarLinkDeSenha(email: string, primeiraVez: boolean) {
+  await auth.api.requestPasswordReset({
+    body: { email, redirectTo: primeiraVez ? "/criar-senha?novo=1" : "/criar-senha" },
+  });
+}
 
 /**
- * Compra aprovada: cria a conta (senha gerada + e-mail) ou, se o e-mail já existe,
- * só reativa o acesso, sem gerar senha nova.
+ * Compra aprovada: cria a conta e manda o e-mail com o link para a aluna criar a senha.
+ * Se o e-mail já existe, só reativa o acesso.
  */
 export async function liberarAcesso(email: string, nome: string) {
   const ctx = await auth.$context;
@@ -25,7 +31,8 @@ export async function liberarAcesso(email: string, nome: string) {
     return { userId: existente.user.id, criado: false };
   }
 
-  const senha = gerarSenha();
+  // Senha aleatória só para a conta existir; a aluna cria a dela pelo link do e-mail.
+  const senha = randomBytes(24).toString("hex");
   let userId: string;
   try {
     const { user } = await auth.api.createUser({
@@ -39,10 +46,10 @@ export async function liberarAcesso(email: string, nome: string) {
     throw erro;
   }
 
-  // Se o e-mail falhar, a conta continua criada; o suporte reenvia o acesso
-  // com POST /api/admin/reenviar-acesso (gera senha nova e manda de novo).
+  // Se o e-mail falhar, a conta continua criada; a aluna pode usar "Esqueci minha senha",
+  // ou o suporte reenvia com POST /api/admin/reenviar-acesso.
   try {
-    await enviarAcesso(email, nome, senha);
+    await mandarLinkDeSenha(email, true);
   } catch (erro) {
     console.error(`[acesso] falha ao enviar e-mail para ${email}`, erro);
   }
@@ -64,26 +71,12 @@ export async function bloquearAcesso(email: string, motivo: string) {
 }
 
 /**
- * Esqueci a senha: gera uma senha nova e envia por e-mail.
+ * Esqueci a senha: manda o link para criar uma senha nova.
  * Não faz nada (em silêncio) se o e-mail não existe ou está bloqueado.
  */
 export async function redefinirSenha(email: string) {
   const ctx = await auth.$context;
   const existente = await ctx.internalAdapter.findUserByEmail(email);
   if (!existente || estaBloqueado(existente.user)) return;
-
-  const senha = gerarSenha();
-  const hash = await ctx.password.hash(senha);
-  const credencial = await ctx.internalAdapter.findCredentialAccount(existente.user.id);
-  if (credencial) {
-    await ctx.internalAdapter.updatePassword(existente.user.id, hash);
-  } else {
-    await ctx.internalAdapter.linkAccount({
-      providerId: "credential",
-      accountId: existente.user.id,
-      userId: existente.user.id,
-      password: hash,
-    });
-  }
-  await enviarNovaSenha(email, senha);
+  await mandarLinkDeSenha(email, false);
 }

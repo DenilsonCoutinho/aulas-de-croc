@@ -1,22 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
+import { CampoSenha } from "../campo-senha";
 import { entrar, type EstadoLogin } from "./actions";
 
-export function FormLogin() {
+export function FormLogin({ pronto }: { pronto?: boolean }) {
   const [estado, enviar, enviando] = useActionState<EstadoLogin, FormData>(entrar, {});
-  const [mostrar, setMostrar] = useState(false);
 
   return (
     <form action={enviar} className="form">
       <label htmlFor="email">E-mail da compra</label>
       <input id="email" name="email" type="email" required defaultValue={estado.email} autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
       <label htmlFor="senha">Senha</label>
-      <div className="senha">
-        <input id="senha" name="senha" type={mostrar ? "text" : "password"} required autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
-        <button type="button" onClick={() => setMostrar((m) => !m)} aria-pressed={mostrar}>{mostrar ? "Esconder" : "Mostrar"}</button>
-      </div>
+      <CampoSenha id="senha" name="senha" autoComplete="current-password" />
+      {pronto && !estado.erro && <p role="status" className="sucesso">Senha criada! Agora entre com o seu e-mail e a senha nova.</p>}
       {estado.erro && <p role="alert" className="erro">{estado.erro}</p>}
       <button type="submit" disabled={enviando} className="botao">{enviando ? "Entrando…" : "Entrar"}</button>
       <Link href="/esqueci-senha" className="link">Esqueci minha senha</Link>

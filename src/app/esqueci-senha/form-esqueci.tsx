@@ -12,7 +12,7 @@ export function FormEsqueci() {
   if (estado.enviado) {
     return (
       <div className="form">
-        <p role="status" className="sucesso">Se este e-mail tiver uma compra ativa, a senha nova chega em alguns minutos. Confira também a caixa de spam.</p>
+        <p role="status" className="sucesso">Pronto! Se esse e-mail tiver uma compra, o link chega em alguns minutos. Olhe também a caixa de spam.</p>
         <Link href="/entrar" className="botao">Voltar para entrar</Link>
       </div>
     );
@@ -22,7 +22,7 @@ export function FormEsqueci() {
       <label htmlFor="email">E-mail da compra</label>
       <input id="email" name="email" type="email" required autoComplete="email" inputMode="email" autoCapitalize="none" />
       {estado.erro && <p role="alert" className="erro">{estado.erro}</p>}
-      <button type="submit" disabled={enviando} className="botao">{enviando ? "Enviando…" : "Enviar senha nova"}</button>
+      <button type="submit" disabled={enviando} className="botao">{enviando ? "Enviando…" : "Mandar o link"}</button>
       <Link href="/entrar" className="link">Voltar para entrar</Link>
     </form>
   );

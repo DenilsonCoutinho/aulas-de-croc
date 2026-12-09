@@ -13,7 +13,7 @@ export async function pedirNovaSenha(_: EstadoPedido, dados: FormData): Promise<
   const email = z.email().safeParse(String(dados.get("email") ?? "").trim().toLowerCase());
   if (!email.success) return { enviado: false, erro: "Digite um e-mail válido." };
 
-  // No máximo 1 senha nova a cada 5 minutos por e-mail (evita spam na caixa da pessoa).
+  // No máximo 1 link a cada 5 minutos por e-mail (evita spam na caixa da pessoa).
   const chave = `nova-senha:${email.data}`;
   const recente = await db.query(`SELECT 1 FROM "verification" WHERE "identifier" = $1 AND "expiresAt" > now()`, [chave]);
 

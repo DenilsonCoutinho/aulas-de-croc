@@ -11,7 +11,7 @@ export async function trocarSenha(_: EstadoSenha, dados: FormData): Promise<Esta
   await getUsuario();
   const atual = String(dados.get("atual") ?? "").trim();
   const nova = String(dados.get("nova") ?? "").trim();
-  if (nova.length < 8) return { erro: "A senha nova precisa ter pelo menos 8 letras ou números." };
+  if (nova.length < 6) return { erro: "A senha nova precisa ter pelo menos 6 letras ou números." };
   try {
     await auth.api.changePassword({ body: { currentPassword: atual, newPassword: nova, revokeOtherSessions: false }, headers: await headers() });
   } catch {

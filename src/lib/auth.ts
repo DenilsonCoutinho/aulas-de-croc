@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 import { db } from "./db";
+import { enviarCriarSenha } from "./email";
 
 const DIA = 60 * 60 * 24;
 
@@ -19,8 +20,19 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   database: db,
 
-  // Só e-mail e senha. Ninguém se cadastra sozinho: a conta nasce pelo webhook da Kiwify.
-  emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 8 },
+  // Só e-mail e senha. Ninguém se cadastra sozinho: a conta nasce pelo webhook da Kiwify,
+  // e a aluna cria a própria senha pelo link que chega no e-mail (igual ao Desenho em Crochê).
+  emailAndPassword: {
+    enabled: true,
+    disableSignUp: true,
+    minPasswordLength: 6,
+    resetPasswordTokenExpiresIn: 3 * DIA, // 3 dias, para dar tempo de ver o e-mail
+    sendResetPassword: async ({ user, url }) => {
+      // o link de boas-vindas leva "novo=1" no endereço de volta
+      const primeiraVez = decodeURIComponent(url).includes("novo=1");
+      await enviarCriarSenha(user.email, user.name, url, primeiraVez);
+    },
+  },
 
   // Sessão válida por 90 dias e renovada 1x por dia de uso.
   session: { expiresIn: 90 * DIA, updateAge: DIA },

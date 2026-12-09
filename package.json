@@ -10,6 +10,8 @@
     "webhook:teste": "node --env-file=.env scripts/simular-webhook.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
     "better-auth": "^1.7.26",
     "next": "16.4.6",
     "nodemailer": "^10.6.0",

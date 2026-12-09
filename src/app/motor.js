@@ -32,7 +32,7 @@ const P = {
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'
 };
 const I = (k, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
-const MOD = {"Primeiros passos":["sprout","#2e7d4f"],"Técnicas":["hook","#8e2a4b"],"Ler receitas e gráficos":["book","#2a5d9f"],"Pontos decorativos":["flower","#c2185b"],"Casa":["house","#b35a1f"],"Moda e acessórios":["bag","#6a3fa0"],"Bebê e infantil":["shoe","#13827a"],"Amigurumi":["bear","#7a5230"],"Datas especiais":["star","#a47100"],"Transformar em renda":["coin","#3d6b1f"]};
+const MOD = {"Primeiros passos":["sprout","#5f8a5c"],"Técnicas":["hook","#9a4560"],"Ler receitas e gráficos":["book","#4f6f8f"],"Pontos decorativos":["flower","#b0566f"],"Casa":["house","#b0653c"],"Moda e acessórios":["bag","#7a5888"],"Bebê e infantil":["shoe","#3f7f7a"],"Amigurumi":["bear","#8a6243"],"Datas especiais":["star","#9a7a26"],"Transformar em renda":["coin","#62763a"]};
 const TAGS = [["didatica","Ótima didática","cap"],["direto","Direto ao ponto","zap"],["devagar","Bem devagar","clock"],["ver","Dá pra ver bem","eye"],["canhota","Boa p/ canhotas","hand"],["dificil","Difícil de acompanhar","frown",1]];
 
 const sec = s => { const p = String(s).split(':').map(Number); return p.length == 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + (p[1] || 0); };

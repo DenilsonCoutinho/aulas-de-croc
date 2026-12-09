@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { CampoSenha } from "../campo-senha";
 import { sair, trocarSenha, type EstadoSenha } from "./actions";
 
 export function FormSenha() {
@@ -8,9 +9,9 @@ export function FormSenha() {
   return (
     <form action={acao} className="form">
       <label htmlFor="atual">Senha atual</label>
-      <input id="atual" name="atual" type="password" required autoComplete="current-password" autoCapitalize="none" />
-      <label htmlFor="nova">Senha nova (mínimo 8)</label>
-      <input id="nova" name="nova" type="text" required minLength={8} autoComplete="new-password" autoCapitalize="none" />
+      <CampoSenha id="atual" name="atual" autoComplete="current-password" />
+      <label htmlFor="nova">Senha nova (mínimo 6)</label>
+      <CampoSenha id="nova" name="nova" autoComplete="new-password" />
       {estado.erro && <p role="alert" className="erro">{estado.erro}</p>}
       {estado.ok && <p role="status" className="sucesso">Pronto! Sua senha foi trocada.</p>}
       <button type="submit" disabled={enviando} className="botao">{enviando ? "Salvando…" : "Trocar senha"}</button>
