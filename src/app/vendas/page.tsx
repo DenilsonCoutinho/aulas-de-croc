@@ -83,6 +83,15 @@ export default function Vendas() {
         }
         fbq('trackSingle','1797927608166880','PageView');
         fbq('trackSingle','1797927608166880','ViewContent',{content_name:'Aulas de Crochê',content_type:'product',value:19.90,currency:'BRL'});
+        if (!window.__aulasCheckoutListener) {
+          window.__aulasCheckoutListener = true;
+          document.addEventListener('click',function(event) {
+            var target = event.target;
+            var link = target && target.closest && target.closest('a.v-cta');
+            if (!link || !link.href.startsWith('https://pay.kiwify.com.br/Ny1T6fT')) return;
+            fbq('trackSingle','1797927608166880','InitiateCheckout',{content_name:'Aulas de Crochê',value:19.90,currency:'BRL',num_items:1});
+          },true);
+        }
       `}</Script>
       {/* ───── Topo ───── */}
       <header className="v-hero">
