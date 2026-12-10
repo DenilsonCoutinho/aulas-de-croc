@@ -5,11 +5,11 @@ import { ICONES } from "@/content/icones";
 import "./vendas.css";
 
 export const metadata: Metadata = {
-  title: "Aulas de Crochê · 962 aulas do primeiro ponto à peça pronta",
+  title: "Aulas de Crochê · todas as aulas de crochê num só lugar",
   description:
-    "962 aulas de crochê em vídeo, organizadas em 10 módulos, com até 2 explicações por aula. Acesso pelo celular por R$ 19,90, pagamento único.",
+    "Todas as aulas de crochê que você procura, organizadas num app só: 962 aulas em vídeo, do primeiro ponto à peça pronta. R$ 19,90, pagamento único.",
   openGraph: {
-    title: "Aulas de Crochê · do primeiro ponto à peça pronta",
+    title: "Aulas de Crochê · todas as aulas num só lugar",
     description: "962 aulas em vídeo, 10 módulos, até 2 explicações por aula. R$ 19,90, pagamento único.",
     images: [{ url: "/capa.png", width: 1080, height: 1080 }],
     locale: "pt_BR",
@@ -105,11 +105,11 @@ export default function Vendas() {
         <div className="v-wrap v-hero-in">
           <div className="v-hero-tx">
             <p className="v-marca">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo.svg" alt="" width={56} height={44} /><span>Aulas de <em>Crochê</em></span></p>
-            <span className="v-pill">{TOTAL} aulas em vídeo</span>
-            <h1>Aprenda crochê do primeiro ponto <em>à peça pronta.</em></h1>
+            <span className="v-pill">Pra quem já sabe crochetar</span>
+            <h1>Todas as aulas de crochê que você procura, <em>num só lugar.</em></h1>
             <p className="v-lead">
-              Todas as aulas organizadas num app só, em 10 módulos. A maioria tem <b>duas professoras</b> para você escolher a que entende melhor.
-              Tudo pelo celular, no seu ritmo.
+              Tapete barroco, bolsa de ráfia, cropped, amigurumi, peças de Natal… São <b>{PECAS} peças com receita passo a passo em vídeo</b>,
+              dentro de {TOTAL} aulas organizadas num app só. Chega de caçar vídeo e print: é só escolher a próxima peça.
             </p>
             <Botao />
             <p className="v-nota"><Icone nome="checkc" /> Pagamento único de R$ {PRECO} · acesso na hora pelo e-mail</p>
@@ -121,25 +121,11 @@ export default function Vendas() {
         </div>
       </header>
 
-      {/* ───── Problema ───── */}
-      <section className="v-sec v-wrap">
-        <h2>Já tentou aprender crochê pelo YouTube <em>e se perdeu?</em></h2>
-        <div className="v-dores">
-          <div><Icone nome="search" /><p>Você procura um ponto e aparecem <b>centenas de vídeos</b>, sem saber qual assistir.</p></div>
-          <div><Icone nome="zap" /><p>A explicação é <b>rápida demais</b>, ou longa demais, e você desiste no meio.</p></div>
-          <div><Icone nome="frown" /><p>Salva um monte de vídeo e <b>não sabe por onde começar</b>.</p></div>
-        </div>
-        <p className="v-virada">
-          A gente <b>escolheu e organizou</b> as melhores aulas de professoras de crochê do Brasil numa trilha só, do zero ao avançado.
-          Você só precisa apertar o play.
-        </p>
-      </section>
-
       {/* ───── Peças ───── */}
       <section className="v-sec v-faixa">
         <div className="v-wrap">
-          <h2>{PECAS} peças com receita <em>passo a passo</em></h2>
-          <p className="v-sub">Do tapete à bolsa, do amigurumi ao sapatinho. Escolhe qual vai ser a próxima.</p>
+          <h2>Qual vai ser a <em>sua próxima peça?</em></h2>
+          <p className="v-sub">{PECAS} peças com receita passo a passo em vídeo. Do tapete à bolsa, do amigurumi ao sapatinho.</p>
           <div className="v-pecas">
             {PECAS_FOTO.map(([f, n], i) => (
               <figure key={f} style={{ ["--r" as string]: `${i % 2 ? 1.5 : -1.5}deg` }}>
@@ -153,14 +139,28 @@ export default function Vendas() {
         </div>
       </section>
 
+      {/* ───── Problema ───── */}
+      <section className="v-sec v-wrap">
+        <h2>Vídeo pra todo lado, <em>receita salva aqui, print ali…</em></h2>
+        <div className="v-dores">
+          <div><Icone nome="frown" /><p>Você cansou de fazer <b>sempre as mesmas peças</b> e não acha ideia nova que valha a pena.</p></div>
+          <div><Icone nome="box" /><p>As receitas ficam <b>espalhadas</b> entre vídeos salvos, prints e grupos, e somem quando você precisa.</p></div>
+          <div><Icone nome="search" /><p>Perde mais tempo <b>caçando vídeo bom</b> no YouTube do que crochetando.</p></div>
+        </div>
+        <p className="v-virada">
+          <b>Acabou.</b> A gente juntou as melhores aulas de professoras de crochê do Brasil e <b>organizou tudo num app só</b>:{" "}
+          {PECAS} peças com receita passo a passo, separadas por Casa, Moda, Bebê, Amigurumi e Datas especiais. É só abrir e escolher a próxima.
+        </p>
+      </section>
+
       {/* ───── Como funciona ───── */}
       <section className="v-sec v-wrap v-como">
         <div>
           <h2>Como funciona</h2>
           <ol className="v-passos">
-            <li><span>1</span><div><b>Escolha o módulo</b><p>Comece pelos primeiros passos ou vá direto para a peça que quer fazer.</p></div></li>
+            <li><span>1</span><div><b>Escolha a peça</b><p>Navegue por Casa, Moda, Bebê, Amigurumi e Datas especiais, ou busque pelo nome: “tapete”, “bolsa”, “sapatinho”.</p></div></li>
             <li><span>2</span><div><b>Escolha a explicação</b><p>A maioria das aulas tem duas opções: uma mais direta e outra mais detalhada. Use a que for melhor para você.</p></div></li>
-            <li><span>3</span><div><b>Marque “Já aprendi”</b><p>Seu progresso fica salvo. Na próxima vez, você continua de onde parou.</p></div></li>
+            <li><span>3</span><div><b>Marque o que já fez</b><p>Seu progresso fica salvo. Na próxima vez, você continua de onde parou.</p></div></li>
           </ol>
         </div>
         <Celular src="/vendas/app-aula.jpg" alt="Aula com duas opções de explicação" />
@@ -206,10 +206,10 @@ export default function Vendas() {
         <div className="v-wrap v-quem">
           <h2>Para quem é</h2>
           <ul>
-            <li><Icone nome="check" /><span>Quem <b>nunca pegou numa agulha</b> e quer começar do jeito certo</span></li>
-            <li><Icone nome="check" /><span>Quem já faz crochê e quer <b>variedade de peças novas</b></span></li>
-            <li><Icone nome="check" /><span>Quem quer <b>fazer peças para vender</b> e ganhar uma renda extra</span></li>
-            <li><Icone nome="check" /><span>Quem se perde com vídeos soltos e quer <b>uma trilha organizada</b></span></li>
+            <li><Icone nome="check" /><span>Quem já sabe crochetar e quer <b>variedade de peças novas</b> pra fazer</span></li>
+            <li><Icone nome="check" /><span>Quem <b>vende crochê</b> e precisa de peças novas pra oferecer às clientes</span></li>
+            <li><Icone nome="check" /><span>Quem vive <b>salvando vídeo e print de receita</b> e quer tudo num lugar só</span></li>
+            <li><Icone nome="check" /><span>E se estiver começando agora, também tem os <b>primeiros passos e todos os pontos</b> na ordem</span></li>
           </ul>
         </div>
       </section>
@@ -221,9 +221,9 @@ export default function Vendas() {
             <span className="v-pill">Acesso completo</span>
             <h2>Aulas de <em>Crochê</em></h2>
             <ul>
+              <li><Icone nome="check" /><span>{PECAS} peças com receita: casa, moda, bebê, amigurumi e datas</span></li>
               <li><Icone nome="check" /><span>{TOTAL} aulas em vídeo, em 10 módulos</span></li>
               <li><Icone nome="check" /><span>Até 2 explicações por aula</span></li>
-              <li><Icone nome="check" /><span>{PECAS} peças completas: casa, moda, bebê, amigurumi e datas</span></li>
               <li><Icone nome="check" /><span>Módulo de como precificar, fotografar e vender</span></li>
               <li><Icone nome="check" /><span>Progresso salvo e busca de aulas</span></li>
             </ul>
@@ -237,7 +237,7 @@ export default function Vendas() {
       {/* ───── Perguntas ───── */}
       <section className="v-sec v-wrap v-faq">
         <h2>Perguntas frequentes</h2>
-        <details><summary>Preciso saber alguma coisa de crochê?</summary><p>Não. O primeiro módulo ensina desde quais materiais comprar e como segurar a agulha.</p></details>
+        <details><summary>Eu já sei crochetar. Serve pra mim?</summary><p>Serve, e foi pensado principalmente pra você: são {PECAS} peças com receita passo a passo, de tapete e bolsa a amigurumi e peças de Natal, além dos pontos decorativos. Quem está começando também encontra os primeiros passos.</p></details>
         <details><summary>Como recebo o acesso?</summary><p>Logo depois da compra, chega no seu e-mail um botão para você criar a sua senha. Depois é só entrar com o seu e-mail e essa senha. Se não achar o e-mail, olhe em Promoções ou Spam.</p></details>
         <details><summary>Funciona no celular?</summary><p>Sim. Foi feito pensando no celular: é só entrar pelo navegador, sem baixar nada. Dá para colocar um atalho na tela inicial.</p></details>
         <details><summary>As aulas são de quem?</summary><p>São aulas de professoras de crochê brasileiras que publicam no YouTube, com o nome de cada uma em todas as aulas. O que você recebe aqui é a seleção e a organização: as melhores aulas de cada assunto numa trilha só, com até duas opções de explicação, progresso salvo e busca.</p></details>
