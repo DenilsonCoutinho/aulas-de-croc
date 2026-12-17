@@ -15,7 +15,7 @@ const urlProducao = process.env.VERCEL_PROJECT_PRODUCTION_URL
     : undefined;
 
 export const auth = betterAuth({
-  appName: "Aulas de Crochê",
+  appName: "Tudo de Crochê",
   baseURL: process.env.BETTER_AUTH_URL || urlProducao,
   // O endereço antigo continua aceito, para não quebrar links e favoritos que já existam.
   trustedOrigins: ["https://tudodecroche.com", "https://www.tudodecroche.com", "https://aulasdecroche.vercel.app"],

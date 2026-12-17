@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cartao } from "../cartao";
 import { FormLogin } from "./form-login";
 
-export const metadata: Metadata = { title: "Entrar · Aulas de Crochê" };
+export const metadata: Metadata = { title: "Entrar · Tudo de Crochê" };
 
 export default async function Entrar({ searchParams }: { searchParams: Promise<{ pronto?: string }> }) {
   const { pronto } = await searchParams;

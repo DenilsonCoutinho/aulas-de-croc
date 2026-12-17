@@ -4,7 +4,7 @@ import { getUsuario } from "@/lib/sessao";
 import { Cartao } from "../cartao";
 import { BotaoSair, FormSenha } from "./forms";
 
-export const metadata: Metadata = { title: "Conta · Aulas de Crochê" };
+export const metadata: Metadata = { title: "Conta · Tudo de Crochê" };
 
 export default async function Conta() {
   const u = await getUsuario();

@@ -5,9 +5,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tudodecroche.com"),
-  title: "Aulas de Crochê",
+  title: "Tudo de Crochê",
   description: "Aulas de crochê organizadas do zero às peças que vendem.",
-  appleWebApp: { capable: true, title: "Crochê", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Tudo de Crochê", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

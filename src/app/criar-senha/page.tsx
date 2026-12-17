@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Cartao } from "../cartao";
 import { FormCriar } from "./form-criar";
 
-export const metadata: Metadata = { title: "Criar senha · Aulas de Crochê", robots: { index: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Criar senha · Tudo de Crochê", robots: { index: false }, referrer: "no-referrer" };
 
 export default async function CriarSenha({ searchParams }: { searchParams: Promise<{ token?: string; novo?: string; error?: string }> }) {
   const { token, novo, error } = await searchParams;

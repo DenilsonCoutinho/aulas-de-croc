@@ -1,7 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 
-const REMETENTE = process.env.EMAIL_FROM ?? `"Aulas de Crochê" <${process.env.SMTP_USER}>`;
+const REMETENTE = process.env.EMAIL_FROM ?? `"Tudo de Crochê" <${process.env.SMTP_USER}>`;
 
 function transportador() {
   return nodemailer.createTransport({
@@ -26,7 +26,7 @@ function moldura(titulo: string, corpo: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;padding:32px">
 <tr><td>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr><td style="padding-right:10px"><img src="https://tudodecroche.com/logo-email.png" width="60" height="50" alt="" style="display:block;border:0"></td><td style="font-family:Georgia,serif;font-size:20px;color:#3A2A22">Aulas de <i style="color:#9A4560">Crochê</i></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr><td style="padding-right:10px"><img src="https://tudodecroche.com/logo-email.png" width="60" height="50" alt="" style="display:block;border:0"></td><td style="font-family:Georgia,serif;font-size:20px;color:#3A2A22">Tudo de <i style="color:#9A4560">Crochê</i></td></tr></table>
 <h1 style="margin:0 0 18px;font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2;color:#3A2A22">${titulo}</h1>
 ${corpo}
 <p style="margin:28px 0 0;font-size:13px;color:#7A685B">Não encontrou este e-mail de primeira? Ele pode ter ido para Promoções ou Spam. Marque como "não é spam" para receber os próximos.</p>
@@ -54,5 +54,5 @@ export async function enviarCriarSenha(para: string, nome: string, url: string, 
 <p style="margin:0;font-size:13px;line-height:1.5;color:#7A685B">Se o botão não abrir, copie este endereço no navegador:<br><span style="word-break:break-all">${esc(url)}</span></p>`,
   );
   const textoPuro = `${titulo}\n\n${texto}\n\n${botao}: ${url}\n\nSeu e-mail de acesso: ${para}`;
-  await enviar(para, primeiraVez ? "Crie sua senha das Aulas de Crochê" : "Trocar a senha das Aulas de Crochê", html, textoPuro);
+  await enviar(para, primeiraVez ? "Crie sua senha do Tudo de Crochê" : "Trocar a senha do Tudo de Crochê", html, textoPuro);
 }

@@ -5,11 +5,11 @@ import { ICONES } from "@/content/icones";
 import "./vendas.css";
 
 export const metadata: Metadata = {
-  title: "Aulas de Crochê · todas as aulas de crochê num só lugar",
+  title: "Tudo de Crochê · todas as aulas de crochê num só lugar",
   description:
     "Todas as aulas de crochê que você procura, organizadas num app só: 962 aulas em vídeo, do primeiro ponto à peça pronta. R$ 19,90, pagamento único.",
   openGraph: {
-    title: "Aulas de Crochê · todas as aulas num só lugar",
+    title: "Tudo de Crochê · todas as aulas num só lugar",
     description: "962 aulas em vídeo, 10 módulos, até 2 explicações por aula. R$ 19,90, pagamento único.",
     images: [{ url: "/capa.png", width: 1080, height: 1080 }],
     locale: "pt_BR",
@@ -104,7 +104,7 @@ export default function Vendas() {
       <header className="v-hero">
         <div className="v-wrap v-hero-in">
           <div className="v-hero-tx">
-            <p className="v-marca">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo.svg" alt="" width={56} height={44} /><span>Aulas de <em>Crochê</em></span></p>
+            <p className="v-marca">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo.svg" alt="" width={56} height={44} /><span>Tudo de <em>Crochê</em></span></p>
             <span className="v-pill">Pra quem já sabe crochetar</span>
             <h1>Todas as aulas de crochê que você procura, <em>num só lugar.</em></h1>
             <p className="v-lead">
@@ -116,7 +116,7 @@ export default function Vendas() {
           </div>
           <div className="v-hero-fones" aria-hidden="true">
             <Celular src="/vendas/app-modulo.jpg" alt="" className="v-fone-tras" />
-            <Celular src="/vendas/app-inicio.jpg" alt="Tela inicial do app Aulas de Crochê" />
+            <Celular src="/vendas/app-inicio.jpg" alt="Tela inicial do app Tudo de Crochê" />
           </div>
         </div>
       </header>
@@ -219,7 +219,7 @@ export default function Vendas() {
         <div className="v-wrap">
           <div className="v-box">
             <span className="v-pill">Acesso completo</span>
-            <h2>Aulas de <em>Crochê</em></h2>
+            <h2>Tudo de <em>Crochê</em></h2>
             <ul>
               <li><Icone nome="check" /><span>{PECAS} peças com receita: casa, moda, bebê, amigurumi e datas</span></li>
               <li><Icone nome="check" /><span>{TOTAL} aulas em vídeo, em 10 módulos</span></li>
@@ -255,7 +255,7 @@ export default function Vendas() {
       </section>
 
       <footer className="v-rodape v-wrap">
-        <p>Aulas de Crochê · Já é aluna? <a href="/entrar">Entrar</a></p>
+        <p>Tudo de Crochê · Já é aluna? <a href="/entrar">Entrar</a></p>
       </footer>
     </div>
   );

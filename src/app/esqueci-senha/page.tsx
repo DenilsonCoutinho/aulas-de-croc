@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cartao } from "../cartao";
 import { FormEsqueci } from "./form-esqueci";
 
-export const metadata: Metadata = { title: "Esqueci a senha · Aulas de Crochê" };
+export const metadata: Metadata = { title: "Esqueci a senha · Tudo de Crochê" };
 
 export default function EsqueciSenha() {
   return (
