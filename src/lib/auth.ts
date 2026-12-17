@@ -11,12 +11,14 @@ const DIA = 60 * 60 * 24;
 const urlProducao = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : process.env.NODE_ENV === "production"
-    ? "https://aulasdecroche.vercel.app"
+    ? "https://tudodecroche.com"
     : undefined;
 
 export const auth = betterAuth({
   appName: "Aulas de Crochê",
   baseURL: process.env.BETTER_AUTH_URL || urlProducao,
+  // O endereço antigo continua aceito, para não quebrar links e favoritos que já existam.
+  trustedOrigins: ["https://tudodecroche.com", "https://www.tudodecroche.com", "https://aulasdecroche.vercel.app"],
   secret: process.env.BETTER_AUTH_SECRET,
   database: db,
 

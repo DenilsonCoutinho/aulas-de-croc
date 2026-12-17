@@ -4,7 +4,7 @@ import "@fontsource-variable/nunito";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aulasdecroche.vercel.app"),
+  metadataBase: new URL("https://tudodecroche.com"),
   title: "Aulas de Crochê",
   description: "Aulas de crochê organizadas do zero às peças que vendem.",
   appleWebApp: { capable: true, title: "Crochê", statusBarStyle: "default" },

@@ -22,7 +22,7 @@ Sem SMTP configurado, o e-mail com a senha aparece no terminal.
 ## Suporte
 Reenviar acesso (gera senha nova):
 ```bash
-curl -X POST https://aulasdecroche.vercel.app/api/admin/reenviar-acesso \
+curl -X POST https://tudodecroche.com/api/admin/reenviar-acesso \
   -H "Authorization: Bearer $ADMIN_TOKEN" -H "Content-Type: application/json" \
   -d '{"email":"cliente@email.com"}'
 ```
