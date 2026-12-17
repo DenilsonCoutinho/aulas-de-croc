@@ -57,7 +57,8 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media(min-width:640px){.cont{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}.cont .tx{padding:20px 24px;background-image:none}}
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:640px){.mods{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:150px;box-shadow:var(--shadow);transition:transform .15s}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px 16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .15s}
+.mod .ft{display:block;width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0 -16px 4px;background:color-mix(in srgb,var(--c) 13%,var(--card))}
 .mod:active{transform:scale(.98)}
 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--card));color:var(--c);border:1px dashed color-mix(in srgb,var(--c) 40%,transparent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ic{color:color-mix(in srgb,var(--c) 55%,white)}}

@@ -43,7 +43,7 @@ const thumb = (id, q = 'mqdefault') => `https://i.ytimg.com/vi/${encodeURICompon
 
 export function iniciar(root, { modulos, estado, nome }) {
   // ===== Dados =====
-  const N = modulos.map(m => { const [ic, c] = MOD[m.nome] || ["yarn", "#8e2a4b"]; return { nome: m.nome, ic, c, aulas: [] }; });
+  const N = modulos.map(m => { const [ic, c] = MOD[m.nome] || ["yarn", "#8e2a4b"]; return { id: m.id, nome: m.nome, ic, c, aulas: [] }; });
   const A = [];
   modulos.forEach((m, ni) => m.aulas.forEach(a => {
     const o = { id: a.id, t: a.titulo, mat: a.materiais, proj: a.peca, n: ni, i: A.length, v: a.videos.map(v => [v.youtube, v.canal, v.duracao, v.rotulo]) };
@@ -106,7 +106,7 @@ export function iniciar(root, { modulos, estado, nome }) {
      <button class="homefind" data-go="buscar">${I('search')} Buscar uma aula…</button>
      <h2 class="sec">Módulos</h2>
      <div class="mods">${N.map((n, ni) => { const as = n.aulas; const d = as.filter(a => S.feitas[a.i]).length;
-       return `<button class="mod" data-mod="${ni}" style="--c:${n.c}"><span class="ic">${I(n.ic)}</span><b>${esc(n.nome)}</b><span>${d ? d + ' de ' : ''}${as.length} aulas</span><span class="bar"><i style="width:${d/as.length*100}%"></i></span></button>`; }).join('')}</div>`;
+       return `<button class="mod" data-mod="${ni}" style="--c:${n.c}"><img class="ft" loading="lazy" alt="" width="720" height="480" src="/modulos/${n.id}.jpg"><b>${esc(n.nome)}</b><span>${d ? d + ' de ' : ''}${as.length} aulas</span><span class="bar"><i style="width:${d/as.length*100}%"></i></span></button>`; }).join('')}</div>`;
   }
 
   function vModulo(ni) { const n = N[ni]; const d = n.aulas.filter(a => S.feitas[a.i]).length;
