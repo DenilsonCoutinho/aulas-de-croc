@@ -195,7 +195,16 @@ export function iniciar(root, { modulos, estado, nome }) {
     const box = tr.parentNode; box.classList.add('nf-temseta');
     ['ant', 'prox'].forEach(d => { const b = document.createElement('button'); b.className = 'nf-seta ' + d; b.dataset.seta = d; b.setAttribute('aria-label', d == 'ant' ? 'Ver anteriores' : 'Ver mais'); b.innerHTML = I(d == 'ant' ? 'back' : 'next'); box.appendChild(b); });
     const atual = () => { box.querySelector('.nf-seta.ant').hidden = tr.scrollLeft < 8; box.querySelector('.nf-seta.prox').hidden = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8; };
-    tr.addEventListener('scroll', atual, { passive: true }); atual(); }); }
+    tr.addEventListener('scroll', atual, { passive: true }); atual();
+    // Arrastar com o mouse (no celular o dedo já desliza sozinho).
+    let x0 = 0, s0 = 0, ativo = false, moveu = false;
+    tr.addEventListener('pointerdown', e => { if (e.pointerType != 'mouse' || e.button) return; ativo = true; moveu = false; x0 = e.clientX; s0 = tr.scrollLeft; });
+    tr.addEventListener('pointermove', e => { if (!ativo) return; const dx = e.clientX - x0; if (!moveu && Math.abs(dx) > 6) { moveu = true; tr.classList.add('nf-arrasta'); tr.setPointerCapture(e.pointerId); } if (moveu) tr.scrollLeft = s0 - dx; });
+    const solta = () => { if (!ativo) return; ativo = false; tr.classList.remove('nf-arrasta'); };
+    tr.addEventListener('pointerup', solta); tr.addEventListener('pointercancel', solta);
+    // Depois de arrastar, o clique não abre a aula sem querer.
+    tr.addEventListener('click', e => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+    tr.addEventListener('dragstart', e => e.preventDefault()); }); }
 
   function render() { const r = route;
     if (r.v == 'aula') { vAula(r.i); setas(); }

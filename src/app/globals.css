@@ -219,3 +219,4 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nf-seta{display:grid;place-items:center;position:absolute;z-index:2;top:calc(50% + 6px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#000c;color:#fff;border:1px solid #ffffff40;box-shadow:0 4px 14px #0008;transition:background .15s}
 .nf-seta:hover{background:#b43c63}.nf-seta[hidden]{display:none}
 .nf-seta.ant{left:-6px}.nf-seta.prox{right:-6px}.nf-seta svg{width:24px;height:24px;stroke-width:2.2}}
+@media (hover:hover) and (pointer:fine){.nf-tr{cursor:grab}.nf-tr.nf-arrasta{cursor:grabbing;scroll-snap-type:none;user-select:none}.nf-tr.nf-arrasta *{pointer-events:none}}
