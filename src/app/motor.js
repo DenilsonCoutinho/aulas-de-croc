@@ -80,6 +80,7 @@ export function iniciar(root, { modulos, estado, nome }) {
   }
 
   // ===== Estrutura =====
+  const temaAntes = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'dark';
   root.innerHTML = `<div class="app"><header class="top"></header><main aria-live="polite"></main></div><nav class="dock" aria-label="Navegação"></nav><div class="toast" role="status"></div>`;
   const top = root.querySelector('.top'), view = root.querySelector('main'), dock = root.querySelector('.dock'), toastEl = root.querySelector('.toast');
   let route = { v: 'inicio' }, busca = '';
@@ -90,23 +91,59 @@ export function iniciar(root, { modulos, estado, nome }) {
      <span class="tx"><b>${esc(a.t)}</b><small>${showMod ? esc(n.nome) : ''}${a.proj ? ' <span class="chip">Peça</span>' : ''}</small></span>
      <span class="ck" aria-label="${S.feitas[a.i] ? 'Aula feita' : 'Aula não feita'}">${I('check')}</span></button>`; }
 
+  // ===== Tela inicial em fileiras (estilo app de filmes) =====
+  const HEROIS = [['Guirlanda de Natal','guirlanda',[11]],['Tapete barroco','tapete'],['Sapatinho de bebê','sapatinho'],['Cropped de flor','cropped'],['Bolsa bucket','bolsa']];
+  const porTitulo = t => A.find(a => a.t === t);
+  function capa(a, extra = '') { const v = a.v[escolha(a)];
+    return `<button class="nf-cap${S.feitas[a.i] ? ' done' : ''}" data-aula="${a.i}"><span class="nf-im"><img loading="lazy" alt="" src="${thumb(v[0])}" onerror="this.style.visibility='hidden'">${a.v.length > 1 ? '<span class="nf-dois">2 professoras</span>' : ''}<em>${fmt(v[2])}</em>${S.feitas[a.i] ? `<span class="nf-ok">${I('check')}</span>` : ''}${extra}</span><b>${esc(a.t)}</b><small>${esc(v[1])}</small></button>`; }
+  function fila(titulo, aulas, mod) { if (!aulas.length) return '';
+    return `<section class="nf-fila"><h2>${titulo}${mod != null ? `<button data-mod="${mod}">Ver tudo</button>` : ''}</h2><div class="nf-tr">${aulas.map(a => capa(a)).join('')}</div></section>`; }
+  const pecas = (nome, n = 14) => { const ni = N.findIndex(x => x.nome === nome); return ni < 0 ? [[], null] : [N[ni].aulas.filter(a => a.proj).slice(0, n), ni]; };
+  function top10() {
+    // Mais bem avaliadas pelas alunas (etiquetas positivas); completa com uma seleção fixa enquanto há poucos votos.
+    const fixas = ['Tapete barroco','Bolsa bucket','Cropped de flor','Naninha de coelho','Guirlanda de flores','Boneca princesa','Jogo de cozinha girassol','Porta-copos de flor','Flor de cinco pétalas','Almofada de flor'].map(porTitulo).filter(Boolean);
+    const pontos = a => a.v.reduce((s, v) => s + Math.max(0, nota(v[0])), 0);
+    const votadas = A.filter(a => a.proj && pontos(a) >= 3).sort((x, y) => pontos(y) - pontos(x));
+    const lista = [...votadas, ...fixas].filter((a, i, l) => l.indexOf(a) === i);
+    return lista.slice(0, 10);
+  }
+
   function navBar() { const t = route.v; dock.innerHTML = `<div class="in nav">${[["inicio","home","Início"],["buscar","search","Buscar"],["feitas","checkc","Feitas"]].map(([k, ic, l]) => `<button data-go="${k}" class="${t == k || (k == 'inicio' && t == 'modulo') ? 'on' : ''}">${I(ic)}${l}</button>`).join('')}</div>`; }
 
   function vInicio() {
-    const f = feitasN(), tot = A.length;
-    const nx = (S.ultima != null && !S.feitas[S.ultima]) ? A[S.ultima] : A.find(a => !S.feitas[a.i]) || A[0];
-    const v = nx.v[escolha(nx)];
+    const f = feitasN(), tot = A.length, mes = new Date().getMonth();
     const primeiro = (nome || '').split(' ')[0];
     top.innerHTML = `<div class="logo"><img src="/logo.svg" alt="" width="40" height="32"><h1>Tudo de Crochê</h1></div><a class="conta" href="/conta" aria-label="Minha conta">${I('user')}</a>`;
+    // Destaque: no Natal a guirlanda; nos outros meses muda toda semana.
+    const hs = HEROIS.filter(h => porTitulo(h[0]) && (!h[2] || h[2].includes(mes)));
+    const semana = Math.floor(Date.now() / 6048e5);
+    const h = (mes == 11 && hs.find(x => x[2])) || hs.filter(x => !x[2])[semana % hs.filter(x => !x[2]).length] || hs[0];
+    const ha = porTitulo(h[0]), hv = ha.v[escolha(ha)];
+    // Continuar: a última aula aberta e as seguintes do mesmo módulo.
+    let cont = [];
+    if (S.ultima != null) { const u = A[S.ultima]; cont = N[u.n].aulas.filter(a => a.i >= u.i && !S.feitas[a.i]).slice(0, 6); }
+    const natal = N.find(x => x.nome === 'Datas especiais');
+    const nat = natal ? natal.aulas.filter(a => a.proj && /natal|noel|rena|guirlanda|árvore|estrela|anjo|presépio|bota|pinheiro/i.test(a.t)).slice(0, 14) : [];
+    const [ami, amiI] = pecas('Amigurumi'), [beb, bebI] = pecas('Bebê e infantil'), [cas, casI] = pecas('Casa'), [mod, modI] = pecas('Moda e acessórios');
+    const renda = N.findIndex(x => x.nome === 'Transformar em renda');
+    const t10 = top10();
     view.innerHTML = `
-     <div class="hello"><h2>${f ? `Que bom te ver${primeiro && primeiro != 'Aluna' ? ', ' + esc(primeiro) : ''}!` : 'Vamos crochetar?'}</h2><p>${f ? 'Continue de onde você parou.' : 'Comece pela primeira aula, no seu ritmo.'}</p></div>
-     <div class="prog"><b>${f}</b> de ${tot} aulas feitas<div class="bar"><i style="width:${f/tot*100}%"></i></div></div>
-     <button class="cont" data-aula="${nx.i}"><span class="th"><img alt="" src="${thumb(v[0], 'hqdefault')}" onerror="this.style.visibility='hidden'"><span class="pl">${I('play')}</span></span>
-      <span class="tx"><small>${S.ultima != null && !S.feitas[S.ultima] ? 'Continuar de onde parou' : 'Próxima aula'} · ${esc(N[nx.n].nome)}</small><strong>${esc(nx.t)}</strong><span class="go">${I('play')} Assistir agora</span></span></button>
-     <button class="homefind" data-go="buscar">${I('search')} Buscar uma aula…</button>
-     <h2 class="sec">Módulos</h2>
-     <div class="mods">${N.map((n, ni) => { const as = n.aulas; const d = as.filter(a => S.feitas[a.i]).length;
-       return `<button class="mod" data-mod="${ni}" style="--c:${n.c}"><img class="ft" loading="lazy" alt="" width="720" height="480" src="/modulos/${n.id}.jpg"><b>${esc(n.nome)}</b><span>${d ? d + ' de ' : ''}${as.length} aulas</span><span class="bar"><i style="width:${d/as.length*100}%"></i></span></button>`; }).join('')}</div>`;
+     <div class="nf-heroi" style="background-image:url(/vendas/${h[1]}.jpg)"><div class="nf-info">
+      <div class="nf-selo">${mes == 11 && h[2] ? 'Especial de Natal' : 'Peça da semana'}</div><h2>${esc(ha.t)}</h2>
+      <p>${esc(N[ha.n].nome)}<b>·</b>${fmt(hv[2])}${ha.v.length > 1 ? '<b>·</b>2 professoras' : ''}</p>
+      <div class="nf-acoes"><button class="nf-bt p" data-aula="${ha.i}">${I('play')}Assistir</button><button class="nf-bt s" data-mod="${ha.n}">Ver o módulo</button></div></div></div>
+     ${f ? `<div class="nf-ola">${primeiro && primeiro != 'Aluna' ? `Oi, ${esc(primeiro)}! ` : ''}Você já fez <b>${f}</b> de ${tot} aulas.</div>` : `<div class="nf-ola">${primeiro && primeiro != 'Aluna' ? `Oi, ${esc(primeiro)}! ` : ''}São <b>${tot}</b> aulas. Escolha uma e comece.</div>`}
+     <div class="nf-chips"><button data-go="buscar">${I('search')}Buscar</button>${N.map((n, ni) => `<button data-mod="${ni}">${esc(n.nome)}</button>`).join('')}</div>
+     ${cont.length ? `<section class="nf-fila nf-cont"><h2>Continuar de onde parou</h2><div class="nf-tr">${cont.map((a, j) => capa(a, j == 0 ? '<span class="nf-play"></span>' : '')).join('')}</div></section>` : ''}
+     <section class="nf-fila nf-top"><h2>As 10 preferidas das alunas</h2><div class="nf-tr">${t10.map((a, j) => `<button class="nf-t" data-aula="${a.i}" aria-label="${j + 1}º: ${esc(a.t)}"><span class="nf-num" aria-hidden="true">${j + 1}</span><img loading="lazy" alt="" src="${thumb(a.v[escolha(a)][0])}" onerror="this.style.visibility='hidden'"></button>`).join('')}</div></section>
+     ${mes == 11 || mes == 10 ? fila('Especial de Natal', nat, natal ? N.indexOf(natal) : null) : ''}
+     <section class="nf-fila"><h2>Módulos<small>${tot} aulas</small></h2><div class="nf-tr nf-mods">${N.map((n, ni) => { const d = n.aulas.filter(a => S.feitas[a.i]).length;
+       return `<button data-mod="${ni}"><img loading="lazy" alt="" src="/modulos/${n.id}.jpg"><b>${esc(n.nome)}</b><small>${d ? d + ' de ' : ''}${n.aulas.length} aulas</small></button>`; }).join('')}</div></section>
+     ${fila('Amigurumi', ami, amiI)}
+     ${renda >= 0 ? `<button class="nf-banner" data-mod="${renda}"><span><b>Faça para vender</b><small>Aulas de preço, foto e como vender suas peças</small></span><em>Ver</em></button>` : ''}
+     ${fila('Para o bebê', beb, bebI)}
+     ${fila('Para a casa', cas, casI)}
+     ${fila('Moda e acessórios', mod, modI)}`;
   }
 
   function vModulo(ni) { const n = N[ni]; const d = n.aulas.filter(a => S.feitas[a.i]).length;
@@ -145,7 +182,8 @@ export function iniciar(root, { modulos, estado, nome }) {
      <div class="credit"><span>Aula de <b>${esc(v[1])}</b></span><a href="https://www.youtube.com/watch?v=${esc(vid)}" target="_blank" rel="noopener">YouTube ${I('ext')}</a></div>
      <div class="card"><h3>${I('box')} Você vai precisar</h3><p>${esc(a.mat)}</p></div>
      <div class="card"><h3>${I('info')} Como foi essa explicação?</h3><p>Toque em quantas quiser. Os números mostram quantas alunas marcaram.</p>
-      <div class="tags" id="tags">${tagsHtml(vid)}</div></div>`;
+      <div class="tags" id="tags">${tagsHtml(vid)}</div></div>
+     ${a.proj ? fila('Peças parecidas', n.aulas.filter(x => x.proj && x.i !== a.i).slice(0, 10), a.n) : ''}`;
     const prev = A[i-1], next = A[i+1];
     dock.innerHTML = `<div class="in act"><button class="sq" ${prev ? `data-aula="${prev.i}"` : 'disabled'} aria-label="Aula anterior">${I('back')}</button>
      <button class="done${S.feitas[i] ? ' is' : ''}" id="done">${I('check')}${S.feitas[i] ? 'Aprendido' : 'Já aprendi'}</button>
@@ -191,5 +229,5 @@ export function iniciar(root, { modulos, estado, nome }) {
   root.addEventListener('click', aoClicar);
 
   route = parse(); render();
-  return () => { window.removeEventListener('hashchange', aoMudar); root.removeEventListener('click', aoClicar); root.innerHTML = ''; };
+  return () => { if (temaAntes) document.documentElement.dataset.theme = temaAntes; else delete document.documentElement.dataset.theme; window.removeEventListener('hashchange', aoMudar); root.removeEventListener('click', aoClicar); root.innerHTML = ''; };
 }
