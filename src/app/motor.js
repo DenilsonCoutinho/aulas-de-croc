@@ -189,9 +189,17 @@ export function iniciar(root, { modulos, estado, nome }) {
      <button class="done${S.feitas[i] ? ' is' : ''}" id="done">${I('check')}${S.feitas[i] ? 'Aprendido' : 'Já aprendi'}</button>
      <button class="sq" ${next ? `data-aula="${next.i}"` : 'disabled'} aria-label="Próxima aula">${I('next')}</button></div>`; }
 
+  // No computador (mouse), cada fileira ganha setas; no celular desliza com o dedo.
+  function setas() { view.querySelectorAll('.nf-tr').forEach(tr => {
+    if (tr.parentNode.querySelector(':scope > .nf-seta')) return;
+    const box = tr.parentNode; box.classList.add('nf-temseta');
+    ['ant', 'prox'].forEach(d => { const b = document.createElement('button'); b.className = 'nf-seta ' + d; b.dataset.seta = d; b.setAttribute('aria-label', d == 'ant' ? 'Ver anteriores' : 'Ver mais'); b.innerHTML = I(d == 'ant' ? 'back' : 'next'); box.appendChild(b); });
+    const atual = () => { box.querySelector('.nf-seta.ant').hidden = tr.scrollLeft < 8; box.querySelector('.nf-seta.prox').hidden = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8; };
+    tr.addEventListener('scroll', atual, { passive: true }); atual(); }); }
+
   function render() { const r = route;
-    if (r.v == 'aula') vAula(r.i);
-    else { if (r.v == 'modulo') vModulo(r.i); else if (r.v == 'buscar') vBuscar(); else if (r.v == 'feitas') vFeitas(); else vInicio(); navBar(); } }
+    if (r.v == 'aula') { vAula(r.i); setas(); }
+    else { if (r.v == 'modulo') vModulo(r.i); else if (r.v == 'buscar') vBuscar(); else if (r.v == 'feitas') vFeitas(); else vInicio(); navBar(); setas(); } }
   function parse() { const h = location.hash.slice(1); let m;
     if ((m = h.match(/^aula-(\d+)$/)) && A[m[1]-1]) return { v: 'aula', i: +m[1]-1 };
     if ((m = h.match(/^modulo-(\d+)$/)) && N[m[1]-1]) return { v: 'modulo', i: +m[1]-1 };
@@ -204,6 +212,7 @@ export function iniciar(root, { modulos, estado, nome }) {
 
   async function aoClicar(e) {
     const t = e.target;
+    const sb = t.closest('[data-seta]'); if (sb) { const tr = sb.parentNode.querySelector('.nf-tr'); tr.scrollBy({ left: (sb.dataset.seta == 'ant' ? -1 : 1) * tr.clientWidth * .85, behavior: 'smooth' }); return; }
     const g = t.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
     const m = t.closest('[data-mod]'); if (m) { go('modulo-' + (+m.dataset.mod + 1)); return; }
     const al = t.closest('[data-aula]'); if (al) { go('aula-' + (+al.dataset.aula + 1)); return; }
